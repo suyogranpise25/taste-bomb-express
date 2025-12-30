@@ -11,13 +11,13 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
 
   useEffect(() => {
     // Phase 1: Enter animation
-    const enterTimer = setTimeout(() => setPhase('show'), 100);
+    const enterTimer = setTimeout(() => setPhase('show'), 150);
     
-    // Phase 2: Show for a moment
-    const showTimer = setTimeout(() => setPhase('exit'), 2500);
+    // Phase 2: Show for extended duration (6-8 seconds total)
+    const showTimer = setTimeout(() => setPhase('exit'), 6000);
     
-    // Phase 3: Exit and complete
-    const exitTimer = setTimeout(() => onComplete(), 3200);
+    // Phase 3: Exit with smooth fade (1.5s transition)
+    const exitTimer = setTimeout(() => onComplete(), 7500);
 
     return () => {
       clearTimeout(enterTimer);
@@ -26,10 +26,15 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
     };
   }, [onComplete]);
 
+  const handleSkip = () => {
+    setPhase('exit');
+    setTimeout(() => onComplete(), 800);
+  };
+
   return (
     <div 
       className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-700",
+        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-1000 ease-in-out",
         phase === 'exit' ? 'opacity-0' : 'opacity-100'
       )}
       style={{
@@ -170,6 +175,19 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           </div>
         ))}
       </div>
+
+      {/* Skip button */}
+      <button
+        onClick={handleSkip}
+        className={cn(
+          "absolute bottom-8 px-6 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white font-medium text-sm border border-white/30 transition-all duration-500 hover:bg-white/30 hover:scale-105 active:scale-95",
+          phase === 'enter' ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0',
+          phase === 'exit' && 'opacity-0'
+        )}
+        style={{ transitionDelay: phase === 'enter' ? '1s' : '0s' }}
+      >
+        Skip
+      </button>
     </div>
   );
 }
