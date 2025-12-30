@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { CartProvider } from '@/contexts/CartContext';
 import { Header } from '@/components/Header';
 import { BottomNav } from '@/components/BottomNav';
 import { CartSheet } from '@/components/CartSheet';
@@ -11,7 +10,7 @@ import { ProfileScreen } from '@/components/screens/ProfileScreen';
 
 type TabType = 'home' | 'search' | 'favorites' | 'orders' | 'profile';
 
-function AppContent() {
+const Index = () => {
   const [activeTab, setActiveTab] = useState<TabType>('home');
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -41,14 +40,6 @@ function AppContent() {
       <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
       <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
     </div>
-  );
-}
-
-const Index = () => {
-  return (
-    <CartProvider>
-      <AppContent />
-    </CartProvider>
   );
 };
 
