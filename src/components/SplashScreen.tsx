@@ -68,10 +68,22 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         <img 
           src={splashLogo} 
           alt="Taste Bomb" 
-          className="relative w-48 h-48 object-contain drop-shadow-2xl"
-          style={{ filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.6))' }}
+          className={cn(
+            "relative w-48 h-48 object-contain drop-shadow-2xl",
+            phase === 'show' && "animate-[subtleBounce_2s_ease-in-out_infinite]"
+          )}
+          style={{ 
+            filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.6))',
+          }}
         />
       </div>
+
+      <style>{`
+        @keyframes subtleBounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+      `}</style>
 
       {/* Brand Name */}
       <h1 
