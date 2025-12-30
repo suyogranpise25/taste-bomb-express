@@ -127,6 +127,9 @@ export const restaurants: Restaurant[] = [
     name: "Hari Om Vada Pav",
     emoji: "🍔",
     category: "Street Food",
+    image: getRestaurantImage("hari-om-vada-pav"),
+    rating: 4.3,
+    deliveryTime: "10-20 min",
     items: [
       { id: "hov1", name: "Vada Pav", price: 20, description: "Soft pav stuffed with a spicy potato vada", calories: "290-330 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&h=200&fit=crop" },
       { id: "hov2", name: "Samosa Pav", price: 15, description: "Crispy samosa packed inside pav for a hearty bite", calories: "320-360 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop" },
@@ -140,6 +143,9 @@ export const restaurants: Restaurant[] = [
     name: "Balaji Dosa Center",
     emoji: "🥞",
     category: "South Indian",
+    image: getRestaurantImage("balaji-dosa"),
+    rating: 4.4,
+    deliveryTime: "15-25 min",
     items: [
       { id: "bd1", name: "Plain Dosa", price: 30, description: "Crispy, golden rice–lentil crepe served hot", calories: "160-200 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=300&h=200&fit=crop" },
       { id: "bd2", name: "Masala Dosa", price: 40, description: "Crispy dosa filled with spiced potato masala", calories: "300-350 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=300&h=200&fit=crop" },
@@ -154,6 +160,9 @@ export const restaurants: Restaurant[] = [
     name: "Fusion Shawarma",
     emoji: "🌯",
     category: "Shawarma",
+    image: getRestaurantImage("fusion-shawarma"),
+    rating: 4.6,
+    deliveryTime: "15-25 min",
     items: [
       { id: "fs1", name: "Regular Chicken Shawarma", price: 50, description: "Juicy shredded chicken wrapped with creamy sauces", calories: "280-330 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=300&h=200&fit=crop" },
       { id: "fs2", name: "Cheese Chicken Shawarma", price: 60, description: "Classic chicken shawarma enriched with melted cheese", calories: "330-390 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1561651823-34feb02250e4?w=300&h=200&fit=crop" },
@@ -168,6 +177,9 @@ export const restaurants: Restaurant[] = [
     name: "Sai Frankie Corner",
     emoji: "🌮",
     category: "Rolls",
+    image: getRestaurantImage("sai-frankie"),
+    rating: 4.2,
+    deliveryTime: "10-20 min",
     items: [
       { id: "sf1", name: "Veg Frankie", price: 40, description: "Soft wrap filled with seasoned veggies", calories: "220-260 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=300&h=200&fit=crop" },
       { id: "sf2", name: "Veg & Cheese Frankie", price: 40, description: "Veg-loaded wrap topped with melted cheese", calories: "260-310 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=300&h=200&fit=crop" },
@@ -181,6 +193,9 @@ export const restaurants: Restaurant[] = [
     name: "Dilshad Khan Biryani",
     emoji: "🍚",
     category: "Biryani",
+    image: getRestaurantImage("dilshad-biryani"),
+    rating: 4.7,
+    deliveryTime: "25-35 min",
     items: [
       { id: "db1", name: "Veg Biryani", price: 70, description: "Aromatic rice cooked with mixed vegetables and spices", calories: "300-380 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&h=200&fit=crop" },
       { id: "db2", name: "Chicken Biryani", price: 80, description: "Fragrant rice layered with spiced chicken", calories: "350-430 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=300&h=200&fit=crop" },
@@ -194,6 +209,9 @@ export const restaurants: Restaurant[] = [
     name: "Crispy Bite Burger",
     emoji: "🍔",
     category: "Burgers",
+    image: getRestaurantImage("crispy-burger"),
+    rating: 4.4,
+    deliveryTime: "15-25 min",
     items: [
       { id: "cb1", name: "Aloo Tikki Burger", price: 90, description: "Soft bun filled with crispy aloo tikki & sauces", calories: "280-340 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop" },
       { id: "cb2", name: "Crispy Veg Burger", price: 140, description: "Crunchy veg patty with fresh veggies & cheese", calories: "320-400 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=300&h=200&fit=crop" },
@@ -207,6 +225,9 @@ export const restaurants: Restaurant[] = [
     name: "The Fries",
     emoji: "🍟",
     category: "Fries",
+    image: getRestaurantImage("the-fries"),
+    rating: 4.3,
+    deliveryTime: "10-20 min",
     items: [
       { id: "tf1", name: "Straight Cut French Fries", price: 40, description: "Classic crispy fries", calories: "280-330 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&h=200&fit=crop" },
       { id: "tf2", name: "Peri-Peri French Fries", price: 60, description: "Fries tossed in spicy peri peri seasoning", calories: "310-370 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1630384060421-cb20aeb56c5e?w=300&h=200&fit=crop" },
@@ -220,6 +241,9 @@ export const restaurants: Restaurant[] = [
     name: "Kafeega Cafe",
     emoji: "☕",
     category: "Coffee",
+    image: getRestaurantImage("kafeega-cafe"),
+    rating: 4.5,
+    deliveryTime: "10-15 min",
     items: [
       { id: "kc1", name: "Filter Coffee", price: 15, description: "Traditional South Indian coffee with milk", calories: "60-90 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&h=200&fit=crop" },
       { id: "kc2", name: "Cold Coffee", price: 40, description: "Chilled, creamy blended coffee", calories: "150-220 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&h=200&fit=crop" },
@@ -233,6 +257,9 @@ export const restaurants: Restaurant[] = [
     name: "The Milkshake Factory",
     emoji: "🥤",
     category: "Beverages",
+    image: getRestaurantImage("milkshake-factory"),
+    rating: 4.6,
+    deliveryTime: "10-15 min",
     items: [
       { id: "mf1", name: "Classic Vanilla Shake", price: 50, description: "Smooth, creamy vanilla milkshake", calories: "250-320 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=300&h=200&fit=crop" },
       { id: "mf2", name: "Rich Chocolate Shake", price: 55, description: "Thick chocolate shake with deep flavor", calories: "300-380 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=300&h=200&fit=crop" },
@@ -245,6 +272,9 @@ export const restaurants: Restaurant[] = [
     name: "Mauly Tea Corner",
     emoji: "🍵",
     category: "Tea & Coffee",
+    image: getRestaurantImage("mauly-tea"),
+    rating: 4.2,
+    deliveryTime: "5-10 min",
     items: [
       { id: "mt1", name: "Black Tea (Small)", price: 10, description: "Light, unsweetened tea", calories: "2-5 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&h=200&fit=crop" },
       { id: "mt2", name: "Black Tea (Medium)", price: 20, description: "Light, unsweetened tea", calories: "2-5 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=300&h=200&fit=crop" },
@@ -262,6 +292,9 @@ export const restaurants: Restaurant[] = [
     name: "Pandharpuri Chai",
     emoji: "☕",
     category: "Tea & Coffee",
+    image: getRestaurantImage("pandharpuri-chai"),
+    rating: 4.1,
+    deliveryTime: "5-10 min",
     items: [
       { id: "pc1", name: "Black Tea", price: 7, description: "Light, unsweetened tea", calories: "2-5 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&h=200&fit=crop" },
       { id: "pc2", name: "Milk Tea", price: 10, description: "Creamy tea with milk and sugar", calories: "60-100 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=300&h=200&fit=crop" },
@@ -273,6 +306,9 @@ export const restaurants: Restaurant[] = [
     name: "Swami Snacks Corner",
     emoji: "🍛",
     category: "Snacks",
+    image: getRestaurantImage("swami-snacks"),
+    rating: 4.3,
+    deliveryTime: "10-20 min",
     items: [
       { id: "ss1", name: "Sheera", price: 20, description: "Sweet, ghee-rich semolina dessert", calories: "220-280 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1589135233689-8e2c9e2d74b2?w=300&h=200&fit=crop" },
       { id: "ss2", name: "Upma/Uppitu", price: 20, description: "Savory semolina dish with veggies and spices", calories: "180-230 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1567337710282-00832b415979?w=300&h=200&fit=crop" },
@@ -290,6 +326,9 @@ export const restaurants: Restaurant[] = [
     name: "Sandwich Corner",
     emoji: "🥪",
     category: "Sandwiches",
+    image: getRestaurantImage("sandwich-corner"),
+    rating: 4.2,
+    deliveryTime: "10-20 min",
     items: [
       { id: "sc1", name: "Veg Sandwich", price: 30, description: "Fresh veggie-filled sandwich with light seasoning", calories: "180-220 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&h=200&fit=crop" },
       { id: "sc2", name: "Cheese Sandwich", price: 40, description: "Soft bread layered with melted cheese", calories: "240-300 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&h=200&fit=crop" },
@@ -308,6 +347,9 @@ export const restaurants: Restaurant[] = [
     name: "Hare Krushna Dabeli",
     emoji: "🍔",
     category: "Street Food",
+    image: getRestaurantImage("hare-krushna-dabeli"),
+    rating: 4.4,
+    deliveryTime: "10-15 min",
     items: [
       { id: "hkd1", name: "Normal Dabeli", price: 20, description: "Spicy mashed potato filling in pav with chutneys and peanuts", calories: "250-300 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&h=200&fit=crop" },
       { id: "hkd2", name: "Butter Dabeli", price: 30, description: "Rich, buttery dabeli with extra flavor and softness", calories: "300-360 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop" },
@@ -318,6 +360,9 @@ export const restaurants: Restaurant[] = [
     name: "Musale Chinese Bhel",
     emoji: "🍜",
     category: "Chinese",
+    image: getRestaurantImage("musale-chinese"),
+    rating: 4.3,
+    deliveryTime: "15-25 min",
     items: [
       { id: "mcb1", name: "Chinese Bhel", price: 15, description: "Crispy noodles tossed with veggies and sauces", calories: "180-230 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=300&h=200&fit=crop" },
       { id: "mcb2", name: "Manchurian Chinese Bhel", price: 20, description: "Chinese bhel mixed with manchurian chunks", calories: "220-280 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?w=300&h=200&fit=crop" },
@@ -335,6 +380,9 @@ export const restaurants: Restaurant[] = [
     name: "Welcome Chinese Corner",
     emoji: "🥡",
     category: "Chinese",
+    image: getRestaurantImage("welcome-chinese"),
+    rating: 4.5,
+    deliveryTime: "20-30 min",
     items: [
       { id: "wc1", name: "Veg Manchurian (Dry/Gravy)", price: 80, description: "Classic dry or gravy manchurian", calories: "220-300 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?w=300&h=200&fit=crop" },
       { id: "wc2", name: "Chilly Paneer (Dry)", price: 80, description: "Stir-fried paneer in spicy chilli sauce", calories: "250-320 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300&h=200&fit=crop" },
@@ -368,6 +416,9 @@ export const restaurants: Restaurant[] = [
     name: "Paratha Walla",
     emoji: "🫓",
     category: "North Indian",
+    image: getRestaurantImage("paratha-walla"),
+    rating: 4.4,
+    deliveryTime: "15-25 min",
     items: [
       { id: "pw1", name: "Aloo Paratha", price: 30, description: "Soft wheat paratha stuffed with spiced potato filling", calories: "280-330 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&h=200&fit=crop" },
       { id: "pw2", name: "Pyaz Paratha", price: 35, description: "Flavorful paratha filled with seasoned onions", calories: "250-300 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=300&h=200&fit=crop" },
@@ -386,6 +437,9 @@ export const restaurants: Restaurant[] = [
     name: "Dinesh Chole Bhature Wala",
     emoji: "🍲",
     category: "North Indian",
+    image: getRestaurantImage("dinesh-chole"),
+    rating: 4.6,
+    deliveryTime: "15-25 min",
     items: [
       { id: "dc1", name: "Chole Bhature", price: 40, description: "Fluffy bhature served with spicy chole", calories: "400-520 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=300&h=200&fit=crop" },
       { id: "dc2", name: "Puri Bhaji", price: 30, description: "Crispy puris with mildly spiced potato sabzi", calories: "300-380 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1567337710282-00832b415979?w=300&h=200&fit=crop" },
@@ -407,6 +461,9 @@ export const restaurants: Restaurant[] = [
     name: "Mocktail Juice Town",
     emoji: "🍹",
     category: "Beverages",
+    image: getRestaurantImage("mocktail-juice"),
+    rating: 4.3,
+    deliveryTime: "10-15 min",
     items: [
       { id: "mj1", name: "Mixed Fruit Juice", price: 20, description: "Blend of assorted fresh fruits", calories: "90-130 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=300&h=200&fit=crop" },
       { id: "mj2", name: "Litchi Juice", price: 30, description: "Sweet, refreshing litchi drink", calories: "100-140 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&h=200&fit=crop" },
@@ -430,6 +487,9 @@ export const restaurants: Restaurant[] = [
     name: "Ramj Pav Bhaji Wala",
     emoji: "🍛",
     category: "Street Food",
+    image: getRestaurantImage("ramj-pav-bhaji"),
+    rating: 4.5,
+    deliveryTime: "15-25 min",
     items: [
       { id: "rpb1", name: "Classic Pav Bhaji", price: 80, description: "Spicy mashed vegetable bhaji served with pav", calories: "350-420 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&h=200&fit=crop" },
       { id: "rpb2", name: "Butter Pav Bhaji", price: 100, description: "Rich pav bhaji topped with extra butter", calories: "420-520 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop" },
@@ -448,6 +508,9 @@ export const restaurants: Restaurant[] = [
     name: "Maharaja Falooda",
     emoji: "🍨",
     category: "Desserts",
+    image: getRestaurantImage("maharaja-falooda"),
+    rating: 4.6,
+    deliveryTime: "15-20 min",
     items: [
       { id: "maf1", name: "Rose Rabdi Falooda", price: 60, description: "Rose-flavored falooda topped with rich rabdi", calories: "350-420 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=300&h=200&fit=crop" },
       { id: "maf2", name: "Mix Rabdi Falooda", price: 60, description: "Mixed-flavor falooda layered with creamy rabdi", calories: "360-430 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300&h=200&fit=crop" },
@@ -469,6 +532,9 @@ export const restaurants: Restaurant[] = [
     name: "Godva Ice Cream & Kulfi",
     emoji: "🍦",
     category: "Desserts",
+    image: getRestaurantImage("godva-icecream"),
+    rating: 4.4,
+    deliveryTime: "10-15 min",
     items: [
       { id: "gi1", name: "Malai Rabdi Kulfi", price: 40, description: "Thick malai kulfi dipped in rabdi", calories: "220-280 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=300&h=200&fit=crop" },
       { id: "gi2", name: "Gulkand Rabdi Kulfi", price: 40, description: "Rose-gulkand kulfi topped with rabdi", calories: "230-290 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=300&h=200&fit=crop" },
@@ -487,6 +553,9 @@ export const restaurants: Restaurant[] = [
     name: "Makkhan Mutton Corner",
     emoji: "🍖",
     category: "Non-Veg",
+    image: getRestaurantImage("makkhan-mutton"),
+    rating: 4.7,
+    deliveryTime: "25-35 min",
     items: [
       { id: "mm1", name: "Mutton Curry (Single)", price: 100, description: "Tender mutton pieces cooked in spiced gravy", calories: "350-450 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=300&h=200&fit=crop" },
       { id: "mm2", name: "Mutton Curry (Double)", price: 180, description: "Double portion of spicy mutton curry", calories: "700-900 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=300&h=200&fit=crop" },
@@ -504,6 +573,9 @@ export const restaurants: Restaurant[] = [
     name: "Kalyankar Anda Pav Center",
     emoji: "🍳",
     category: "Egg",
+    image: getRestaurantImage("kalyankar-anda"),
+    rating: 4.3,
+    deliveryTime: "10-20 min",
     items: [
       { id: "ka1", name: "Single Anda Bhurji", price: 20, description: "One-egg scrambled bhurji", calories: "90-130 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=300&h=200&fit=crop" },
       { id: "ka2", name: "Anda Bhurji Pav (2 Eggs)", price: 30, description: "Spicy scrambled eggs with pav", calories: "250-320 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1604135307399-86c6ce0aba8e?w=300&h=200&fit=crop" },
@@ -521,6 +593,9 @@ export const restaurants: Restaurant[] = [
     name: "Jai Maa Durga Panipuri",
     emoji: "🫕",
     category: "Chaat",
+    image: getRestaurantImage("jai-maa-durga"),
+    rating: 4.5,
+    deliveryTime: "10-15 min",
     items: [
       { id: "jmd1", name: "Pani Puri", price: 30, description: "Crunchy puris filled with spicy tangy water", calories: "120-160 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop" },
       { id: "jmd2", name: "Trio-Flavor Pani Puri", price: 30, description: "Three-flavor pani puri with sweet, spicy & tangy waters", calories: "130-170 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=300&h=200&fit=crop" },
@@ -540,6 +615,9 @@ export const restaurants: Restaurant[] = [
     name: "Mini Pocket Snacks",
     emoji: "🍝",
     category: "Snacks",
+    image: getRestaurantImage("mini-pocket"),
+    rating: 4.2,
+    deliveryTime: "10-20 min",
     items: [
       { id: "mp1", name: "Plain Maggi", price: 25, description: "Simple masala Maggi noodles", calories: "280-330 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300&h=200&fit=crop" },
       { id: "mp2", name: "Street Masala Maggi", price: 30, description: "Spicy street-style Maggi", calories: "300-360 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?w=300&h=200&fit=crop" },
@@ -558,6 +636,9 @@ export const restaurants: Restaurant[] = [
     name: "Walk A Pasta",
     emoji: "🍝",
     category: "Pasta",
+    image: getRestaurantImage("walk-a-pasta"),
+    rating: 4.3,
+    deliveryTime: "15-25 min",
     items: [
       { id: "wap1", name: "Schezwan Pasta", price: 55, description: "Bold, spicy Indo-Chinese pasta", calories: "320-380 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=300&h=200&fit=crop" },
       { id: "wap2", name: "White Sauce Veggie Pasta", price: 70, description: "Creamy pasta cooked in rich white sauce", calories: "380-450 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=300&h=200&fit=crop" },
@@ -571,6 +652,9 @@ export const restaurants: Restaurant[] = [
     name: "One Slice Pizza",
     emoji: "🍕",
     category: "Pizza",
+    image: getRestaurantImage("one-slice-pizza"),
+    rating: 4.4,
+    deliveryTime: "15-20 min",
     items: [
       { id: "osp1", name: "Classic Cheese Slice", price: 40, description: "Thin-crust slice topped with melted cheese", calories: "220-280 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&h=200&fit=crop" },
       { id: "osp2", name: "Onion & Capsicum Slice", price: 50, description: "Veg-loaded pizza slice with cheese", calories: "230-300 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=200&fit=crop" },
@@ -586,6 +670,9 @@ export const restaurants: Restaurant[] = [
     name: "Gunchiiis Cup Cake & Pastries",
     emoji: "🧁",
     category: "Desserts",
+    image: getRestaurantImage("gunchiiis-cupcake"),
+    rating: 4.6,
+    deliveryTime: "15-25 min",
     items: [
       { id: "gc1", name: "Classic Vanilla/Chocolate Cupcake", price: 70, description: "Soft, moist vanilla or chocolate cupcake", calories: "180-230 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1519869325930-281384f9b5ef?w=300&h=200&fit=crop" },
       { id: "gc2", name: "Red Velvet Cupcake", price: 80, description: "Rich red velvet cupcake with cream cheese frosting", calories: "200-250 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=300&h=200&fit=crop" },
@@ -605,6 +692,9 @@ export const restaurants: Restaurant[] = [
     name: "Soufflé Cake Shop",
     emoji: "🎂",
     category: "Cakes",
+    image: getRestaurantImage("souffle-cake"),
+    rating: 4.7,
+    deliveryTime: "20-30 min",
     items: [
       { id: "scs1", name: "Pineapple / Butterscotch Cake (1kg)", price: 450, description: "Soft cream cake in pineapple or butterscotch flavor", calories: "2500-3200 kcal per kg", isVeg: true, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=200&fit=crop" },
       { id: "scs2", name: "Black Forest Cake (1kg)", price: 500, description: "Chocolate sponge cake with cream and cherries", calories: "2800-3500 kcal per kg", isVeg: true, image: "https://images.unsplash.com/photo-1606890658317-7d14490b76fd?w=300&h=200&fit=crop" },
@@ -618,6 +708,9 @@ export const restaurants: Restaurant[] = [
     name: "Spicy Town Ramen",
     emoji: "🍜",
     category: "Ramen",
+    image: getRestaurantImage("spicy-town"),
+    rating: 4.5,
+    deliveryTime: "20-30 min",
     items: [
       { id: "st1", name: "Miso Ramen (Veg)", price: 150, description: "Savory miso broth with noodles and vegetables", calories: "~450 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300&h=200&fit=crop" },
       { id: "st2", name: "Shoyu Ramen (Veg)", price: 150, description: "Light soy-based broth with fresh veggies", calories: "~420 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=300&h=200&fit=crop" },
@@ -634,6 +727,9 @@ export const restaurants: Restaurant[] = [
     name: "Ali Habibi Kebsa Dhaba",
     emoji: "🍚",
     category: "Middle Eastern",
+    image: getRestaurantImage("ali-habibi"),
+    rating: 4.6,
+    deliveryTime: "25-35 min",
     items: [
       { id: "ah1", name: "Vegetable Kabsa", price: 300, description: "Aromatic Middle-Eastern rice cooked with mixed veggies & spices", calories: "450-550 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&h=200&fit=crop" },
       { id: "ah2", name: "Paneer Kabsa", price: 350, description: "Spiced kabsa rice topped with soft paneer cubes", calories: "500-600 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300&h=200&fit=crop" },
@@ -648,6 +744,9 @@ export const restaurants: Restaurant[] = [
     name: "Mahalaxmi Veg Thali",
     emoji: "🍽️",
     category: "Thali",
+    image: getRestaurantImage("mahalaxmi-thali"),
+    rating: 4.5,
+    deliveryTime: "20-30 min",
     items: [
       { id: "mvt1", name: "Simple / Daily Veg Thali", price: 150, description: "Basic thali with roti, rice, sabzi & dal", calories: "500-650 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=300&h=200&fit=crop" },
       { id: "mvt2", name: "Special / Unlimited Veg Thali", price: 300, description: "Rich thali with multiple sabzis & extras", calories: "800-1100 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop" },
@@ -660,6 +759,9 @@ export const restaurants: Restaurant[] = [
     name: "Malvan Tadka",
     emoji: "🐟",
     category: "Seafood",
+    image: getRestaurantImage("malvan-tadka"),
+    rating: 4.7,
+    deliveryTime: "25-35 min",
     items: [
       { id: "mlt1", name: "Basic Fish Thali", price: 250, description: "Fish curry thali with rice & sides", calories: "600-800 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=300&h=200&fit=crop" },
       { id: "mlt2", name: "Premium Fish Thali (Pomfret/Surmai)", price: 500, description: "Luxury fish thali with rich flavors", calories: "700-1000 kcal", isVeg: false, image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=300&h=200&fit=crop" },
@@ -671,6 +773,9 @@ export const restaurants: Restaurant[] = [
     name: "Kalyan Farsan & Sweet Mart",
     emoji: "🍬",
     category: "Sweets",
+    image: getRestaurantImage("kalyan-farsan"),
+    rating: 4.4,
+    deliveryTime: "10-20 min",
     items: [
       { id: "kf1", name: "Jalebi-Fafda Combo", price: 60, description: "Sweet jalebi paired with crispy fafda", calories: "300-380 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1589135233689-8e2c9e2d74b2?w=300&h=200&fit=crop" },
       { id: "kf2", name: "Fafda (100g)", price: 40, description: "Crispy gram-flour sticks", calories: "180-240 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1666190050267-23998fbd3a9e?w=300&h=200&fit=crop" },
@@ -687,6 +792,9 @@ export const restaurants: Restaurant[] = [
     name: "Big Lotus Fruit Chaat",
     emoji: "🍇",
     category: "Healthy",
+    image: getRestaurantImage("big-lotus"),
+    rating: 4.3,
+    deliveryTime: "10-15 min",
     items: [
       { id: "bl1", name: "Simple Fruit Chaat (Small)", price: 30, description: "Light mix of fresh fruits with mild spices", calories: "80-120 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=300&h=200&fit=crop" },
       { id: "bl2", name: "Simple Fruit Chaat (Large)", price: 50, description: "Larger portion of seasoned fruit mix", calories: "140-200 kcal", isVeg: true, image: "https://images.unsplash.com/photo-1564093497595-593b96d80180?w=300&h=200&fit=crop" },
