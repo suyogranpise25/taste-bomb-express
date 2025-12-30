@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Leaf, Drumstick, Star, Clock } from 'lucide-react';
+import { ChevronDown, Star, Clock, Heart } from 'lucide-react';
 import { Restaurant, MenuItem, getRestaurantImage } from '@/data/restaurants';
 import { useCart } from '@/contexts/CartContext';
+import { useFavorites } from '@/contexts/FavoritesContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +17,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const { addItem, items } = useCart();
+  const { isRestaurantFavorite, isItemFavorite, toggleRestaurantFavorite, toggleItemFavorite } = useFavorites();
 
   const getItemQuantity = (itemId: string) => {
     return items.find(i => i.item.id === itemId)?.quantity || 0;
@@ -32,6 +34,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const imageUrl = restaurant.image || getRestaurantImage(restaurant.id);
   const rating = restaurant.rating || (3.5 + Math.random() * 1.5);
   const deliveryTime = restaurant.deliveryTime || `${15 + Math.floor(Math.random() * 20)}-${30 + Math.floor(Math.random() * 15)} min`;
+  const isFavorite = isRestaurantFavorite(restaurant.id);
 
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg">
@@ -55,6 +58,22 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
           
+          {/* Favorite Button */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleRestaurantFavorite(restaurant.id);
+            }}
+            className={cn(
+              "absolute top-2 left-2 w-8 h-8 rounded-full flex items-center justify-center transition-all",
+              isFavorite 
+                ? "bg-primary text-primary-foreground" 
+                : "bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-primary"
+            )}
+          >
+            <Heart className={cn("w-4 h-4", isFavorite && "fill-current")} />
+          </button>
+          
           {/* Rating Badge */}
           <div className="absolute top-2 right-2 bg-background/90 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1">
             <Star className="w-3.5 h-3.5 fill-yellow-500 text-yellow-500" />
@@ -62,7 +81,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           </div>
           
           {/* Category Badge */}
-          <div className="absolute top-2 left-2">
+          <div className="absolute bottom-2 left-2">
             <Badge variant="secondary" className="bg-background/90 backdrop-blur-sm text-xs">
               {restaurant.emoji} {restaurant.category}
             </Badge>
@@ -103,6 +122,8 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           <div className="divide-y divide-border">
             {restaurant.items.map((item) => {
               const quantity = getItemQuantity(item.id);
+              const isItemFav = isItemFavorite(restaurant.id, item.id);
+              
               return (
                 <div 
                   key={item.id} 
@@ -122,6 +143,18 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
                       <h4 className="font-medium text-foreground text-sm truncate">
                         {item.name}
                       </h4>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleItemFavorite(restaurant.id, item.id);
+                        }}
+                        className={cn(
+                          "ml-auto flex-shrink-0 transition-colors",
+                          isItemFav ? "text-primary" : "text-muted-foreground/50 hover:text-primary"
+                        )}
+                      >
+                        <Heart className={cn("w-4 h-4", isItemFav && "fill-current")} />
+                      </button>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                       {item.description}
