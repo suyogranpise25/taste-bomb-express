@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Minus, Plus, ShoppingCart } from 'lucide-react';
-import { restaurants, MenuItem, Restaurant } from '@/data/restaurants';
+import { restaurants } from '@/data/restaurants';
 import { useCart } from '@/contexts/CartContext';
 import { useFavorites } from '@/contexts/FavoritesContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { CartSheet } from '@/components/CartSheet';
 
 export default function ItemDetail() {
   const { restaurantId, itemId } = useParams<{ restaurantId: string; itemId: string }>();
   const navigate = useNavigate();
-  const { addItem, items } = useCart();
+  const { addItem, items, totalItems } = useCart();
   const { isItemFavorite, toggleItemFavorite } = useFavorites();
   const [quantity, setQuantity] = useState(1);
+  const [cartOpen, setCartOpen] = useState(false);
 
   const restaurant = restaurants.find(r => r.id === restaurantId);
   const item = restaurant?.items.find(i => i.id === itemId);
@@ -67,6 +69,19 @@ export default function ItemDetail() {
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
+
+        {/* Cart button */}
+        {totalItems > 0 && (
+          <button
+            onClick={() => setCartOpen(true)}
+            className="absolute top-4 right-14 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center"
+          >
+            <ShoppingCart className="w-5 h-5" />
+            <span className="absolute -top-1 -right-1 w-5 h-5 bg-background text-primary text-xs font-bold rounded-full flex items-center justify-center">
+              {totalItems}
+            </span>
+          </button>
+        )}
 
         {/* Favorite button */}
         <button
@@ -173,6 +188,8 @@ export default function ItemDetail() {
           </Button>
         </div>
       </div>
+      
+      <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
     </div>
   );
 }

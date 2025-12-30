@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { forwardRef } from 'react';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -40,30 +40,34 @@ const paymentMethods = [
   },
 ];
 
-export function PaymentMethodSelector({ selected, onSelect }: PaymentMethodSelectorProps) {
-  return (
-    <div className="space-y-2">
-      <h3 className="text-sm font-medium text-foreground mb-3">Payment Method</h3>
-      <div className="grid grid-cols-2 gap-2">
-        {paymentMethods.map((method) => (
-          <button
-            key={method.id}
-            onClick={() => onSelect(method.id)}
-            className={cn(
-              "relative flex items-center gap-2 p-3 rounded-xl border-2 transition-all",
-              selected === method.id ? method.selectedColor : method.color
-            )}
-          >
-            <span className="text-xl">{method.icon}</span>
-            <span className="text-sm font-medium text-foreground">{method.name}</span>
-            {selected === method.id && (
-              <div className="absolute top-1 right-1 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
-                <Check className="w-2.5 h-2.5 text-primary-foreground" />
-              </div>
-            )}
-          </button>
-        ))}
+export const PaymentMethodSelector = forwardRef<HTMLDivElement, PaymentMethodSelectorProps>(
+  ({ selected, onSelect }, ref) => {
+    return (
+      <div ref={ref} className="space-y-2">
+        <h3 className="text-sm font-medium text-foreground mb-3">Payment Method</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {paymentMethods.map((method) => (
+            <button
+              key={method.id}
+              onClick={() => onSelect(method.id)}
+              className={cn(
+                "relative flex items-center gap-2 p-3 rounded-xl border-2 transition-all",
+                selected === method.id ? method.selectedColor : method.color
+              )}
+            >
+              <span className="text-xl">{method.icon}</span>
+              <span className="text-sm font-medium text-foreground">{method.name}</span>
+              {selected === method.id && (
+                <div className="absolute top-1 right-1 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
+                  <Check className="w-2.5 h-2.5 text-primary-foreground" />
+                </div>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
+);
+
+PaymentMethodSelector.displayName = 'PaymentMethodSelector';
