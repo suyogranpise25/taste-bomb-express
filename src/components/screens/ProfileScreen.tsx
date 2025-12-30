@@ -1,7 +1,12 @@
-import { User, Settings, HelpCircle, LogOut, MapPin, CreditCard } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { User, Settings, HelpCircle, LogOut, MapPin, CreditCard, Heart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/contexts/AuthContext';
+import { useFavorites } from '@/contexts/FavoritesContext';
+import { restaurants } from '@/data/restaurants';
+import { toast } from 'sonner';
 
 const menuItems = [
   { icon: MapPin, label: 'Saved Addresses', description: 'Manage delivery locations' },
@@ -11,6 +16,46 @@ const menuItems = [
 ];
 
 export function ProfileScreen() {
+  const { user, signOut } = useAuth();
+  const { favorites } = useFavorites();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success('Signed out successfully');
+  };
+
+  const favoriteRestaurants = favorites.filter(f => f.item_id === null);
+  const favoriteItems = favorites.filter(f => f.item_id !== null);
+
+  if (!user) {
+    return (
+      <div className="pb-20 p-4">
+        <Card className="mb-6">
+          <CardContent className="p-6 text-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-muted flex items-center justify-center">
+              <User className="w-10 h-10 text-muted-foreground" />
+            </div>
+            <h2 className="text-lg font-bold text-foreground mb-2">Welcome to Taste Bomb</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Sign in to save your favorites and track orders
+            </p>
+            <button 
+              onClick={() => navigate('/auth')}
+              className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+            >
+              Sign In / Sign Up
+            </button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const initials = user.user_metadata?.full_name 
+    ? user.user_metadata.full_name.split(' ').map((n: string) => n[0]).join('').toUpperCase()
+    : user.email?.[0].toUpperCase() || 'U';
+
   return (
     <div className="pb-20 p-4">
       <Card className="mb-6">
@@ -18,15 +63,54 @@ export function ProfileScreen() {
           <div className="flex items-center gap-4">
             <Avatar className="w-16 h-16">
               <AvatarFallback className="bg-primary text-primary-foreground text-xl font-bold">
-                TB
+                {initials}
               </AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="text-lg font-bold text-foreground">Taste Bomb User</h2>
-              <p className="text-sm text-muted-foreground">+91 9876543210</p>
+              <h2 className="text-lg font-bold text-foreground">
+                {user.user_metadata?.full_name || 'Taste Bomb User'}
+              </h2>
+              <p className="text-sm text-muted-foreground">{user.email}</p>
               <p className="text-xs text-primary font-medium mt-1">Premium Member ✨</p>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Favorites Summary */}
+      <Card className="mb-6">
+        <CardContent className="p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Heart className="w-5 h-5 text-primary fill-primary" />
+            <h3 className="font-semibold text-foreground">Your Favorites</h3>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center p-3 bg-muted/50 rounded-lg">
+              <p className="text-2xl font-bold text-primary">{favoriteRestaurants.length}</p>
+              <p className="text-xs text-muted-foreground">Restaurants</p>
+            </div>
+            <div className="text-center p-3 bg-muted/50 rounded-lg">
+              <p className="text-2xl font-bold text-primary">{favoriteItems.length}</p>
+              <p className="text-xs text-muted-foreground">Items</p>
+            </div>
+          </div>
+          {favoriteRestaurants.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {favoriteRestaurants.slice(0, 3).map(fav => {
+                const restaurant = restaurants.find(r => r.id === fav.restaurant_id);
+                return restaurant ? (
+                  <span key={fav.id} className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                    {restaurant.emoji} {restaurant.name}
+                  </span>
+                ) : null;
+              })}
+              {favoriteRestaurants.length > 3 && (
+                <span className="text-xs text-muted-foreground">
+                  +{favoriteRestaurants.length - 3} more
+                </span>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -52,7 +136,10 @@ export function ProfileScreen() {
         </CardContent>
       </Card>
 
-      <button className="w-full flex items-center justify-center gap-2 mt-6 p-3 text-destructive hover:bg-destructive/10 rounded-lg transition-colors">
+      <button 
+        onClick={handleSignOut}
+        className="w-full flex items-center justify-center gap-2 mt-6 p-3 text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
+      >
         <LogOut className="w-5 h-5" />
         <span className="font-medium">Log Out</span>
       </button>
