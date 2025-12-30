@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { restaurants } from '@/data/restaurants';
+import { restaurants, categoryIcons } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
 import heroImage from '@/assets/hero-food.jpg';
 
 const categories = ['All', ...new Set(restaurants.map(r => r.category))];
@@ -17,19 +16,19 @@ export function HomeScreen() {
   return (
     <div className="pb-20">
       {/* Hero Banner */}
-      <div className="relative h-40 overflow-hidden">
+      <div className="relative h-44 overflow-hidden">
         <img 
           src={heroImage} 
           alt="Delicious food from Taste Bomb"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4">
-          <h2 className="text-xl font-bold text-foreground">
+          <h2 className="text-2xl font-bold text-foreground">
             What's your craving? 🔥
           </h2>
-          <p className="text-sm text-muted-foreground">
-            Choose from 10+ restaurants near you
+          <p className="text-sm text-muted-foreground mt-1">
+            Choose from {restaurants.length}+ restaurants near you
           </p>
         </div>
       </div>
@@ -38,22 +37,39 @@ export function HomeScreen() {
       <div className="sticky top-[56px] z-30 bg-background/95 backdrop-blur-sm border-b border-border">
         <ScrollArea className="w-full">
           <div className="flex gap-2 p-3">
-            {categories.map((category) => (
-              <Badge
-                key={category}
-                variant={selectedCategory === category ? 'default' : 'outline'}
-                className="cursor-pointer whitespace-nowrap transition-all hover:scale-105"
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </Badge>
-            ))}
+            {categories.map((category) => {
+              const isSelected = selectedCategory === category;
+              const icon = category === 'All' ? '🍽️' : (categoryIcons[category] || '🍴');
+              
+              return (
+                <button
+                  key={category}
+                  className={`
+                    flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium
+                    whitespace-nowrap transition-all duration-200 
+                    ${isSelected 
+                      ? 'bg-primary text-primary-foreground shadow-md scale-105' 
+                      : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:scale-102'
+                    }
+                  `}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  <span className="text-base">{icon}</span>
+                  <span>{category}</span>
+                </button>
+              );
+            })}
           </div>
         </ScrollArea>
       </div>
 
+      {/* Results Count */}
+      <div className="px-4 py-2 text-xs text-muted-foreground">
+        {filteredRestaurants.length} restaurant{filteredRestaurants.length !== 1 ? 's' : ''} found
+      </div>
+
       {/* Restaurant List */}
-      <div className="p-4 space-y-4">
+      <div className="px-4 pb-4 space-y-4">
         {filteredRestaurants.map((restaurant) => (
           <RestaurantCard key={restaurant.id} restaurant={restaurant} />
         ))}

@@ -12,8 +12,93 @@ export interface Restaurant {
   name: string;
   emoji: string;
   category: string;
+  image?: string;
+  rating?: number;
+  deliveryTime?: string;
   items: MenuItem[];
 }
+
+// Category icons mapping
+export const categoryIcons: Record<string, string> = {
+  'Momos': '🥟',
+  'Street Food': '🛒',
+  'South Indian': '🥞',
+  'Shawarma': '🌯',
+  'Rolls': '🌮',
+  'Biryani': '🍚',
+  'Burgers': '🍔',
+  'Fries': '🍟',
+  'Coffee': '☕',
+  'Beverages': '🥤',
+  'Tea & Coffee': '🍵',
+  'Snacks': '🍛',
+  'Sandwiches': '🥪',
+  'Chinese': '🥡',
+  'North Indian': '🫓',
+  'Desserts': '🍨',
+  'Non-Veg': '🍖',
+  'Egg': '🍳',
+  'Chaat': '🫕',
+  'Pasta': '🍝',
+  'Pizza': '🍕',
+  'Cakes': '🎂',
+  'Ramen': '🍜',
+  'Middle Eastern': '🥘',
+  'Thali': '🍽️',
+  'Seafood': '🐟',
+  'Sweets': '🍬',
+  'Healthy': '🍇',
+};
+
+// Restaurant images (using Unsplash for food images)
+const restaurantImages: Record<string, string> = {
+  'momos-city': 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&h=300&fit=crop',
+  'hari-om-vada-pav': 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=300&fit=crop',
+  'balaji-dosa': 'https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&h=300&fit=crop',
+  'fusion-shawarma': 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400&h=300&fit=crop',
+  'sai-frankie': 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop',
+  'dilshad-biryani': 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop',
+  'crispy-burger': 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop',
+  'the-fries': 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop',
+  'kafeega-cafe': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop',
+  'milkshake-factory': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=300&fit=crop',
+  'mauly-tea': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop',
+  'pandharpuri-chai': 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=300&fit=crop',
+  'swami-snacks': 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop',
+  'sandwich-corner': 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop',
+  'hare-krushna-dabeli': 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=300&fit=crop',
+  'musale-chinese': 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop',
+  'welcome-chinese': 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=400&h=300&fit=crop',
+  'paratha-walla': 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop',
+  'dinesh-chole': 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&h=300&fit=crop',
+  'mocktail-juice': 'https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&h=300&fit=crop',
+  'ramj-pav-bhaji': 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=300&fit=crop',
+  'maharaja-falooda': 'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=400&h=300&fit=crop',
+  'godva-icecream': 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400&h=300&fit=crop',
+  'makkhan-mutton': 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=300&fit=crop',
+  'kalyankar-anda': 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop',
+  'jai-maa-durga': 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop',
+  'mini-pocket': 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&h=300&fit=crop',
+  'walk-a-pasta': 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop',
+  'one-slice-pizza': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
+  'gunchiiis-cupcake': 'https://images.unsplash.com/photo-1519869325930-281384f9b5ef?w=400&h=300&fit=crop',
+  'souffle-cake': 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop',
+  'spicy-town': 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop',
+  'ali-habibi': 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop',
+  'mahalaxmi-thali': 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop',
+  'malvan-tadka': 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400&h=300&fit=crop',
+  'kalyan-farsan': 'https://images.unsplash.com/photo-1666190050267-23998fbd3a9e?w=400&h=300&fit=crop',
+  'big-lotus': 'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&h=300&fit=crop',
+};
+
+// Helper function to get restaurant image
+export const getRestaurantImage = (id: string): string => {
+  return restaurantImages[id] || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop';
+};
+
+// Helper function to generate random rating and delivery time
+const getRandomRating = () => (3.5 + Math.random() * 1.5).toFixed(1);
+const getRandomDeliveryTime = () => `${15 + Math.floor(Math.random() * 20)}-${30 + Math.floor(Math.random() * 15)} min`;
 
 export const restaurants: Restaurant[] = [
   {
@@ -21,6 +106,9 @@ export const restaurants: Restaurant[] = [
     name: "Momos City",
     emoji: "🥟",
     category: "Momos",
+    image: getRestaurantImage("momos-city"),
+    rating: 4.5,
+    deliveryTime: "15-25 min",
     items: [
       { id: "mc1", name: "VEG Steamed Momos", price: 50, description: "Soft, delicate dumplings filled with fresh vegetables, steamed to perfection", calories: "120-150 kcal", isVeg: true },
       { id: "mc2", name: "VEG Fried Momos", price: 75, description: "Crispy golden-fried dumplings filled with savory veggies", calories: "180-220 kcal", isVeg: true },
