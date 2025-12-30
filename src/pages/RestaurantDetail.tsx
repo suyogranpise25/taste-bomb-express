@@ -3,12 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Star, Clock, Heart, MapPin } from 'lucide-react';
 import { restaurants } from '@/data/restaurants';
 import { useFavorites } from '@/contexts/FavoritesContext';
+import { useReviews } from '@/hooks/useReviews';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { FloatingCartButton } from '@/components/FloatingCartButton';
 import { CartSheet } from '@/components/CartSheet';
-
+import { RestaurantReviews } from '@/components/RestaurantReviews';
 export default function RestaurantDetail() {
   const { restaurantId } = useParams<{ restaurantId: string }>();
   const navigate = useNavigate();
@@ -28,9 +29,9 @@ export default function RestaurantDetail() {
   }
 
   const isFavorite = isRestaurantFavorite(restaurant.id);
-  const rating = restaurant.rating || 4.5;
+  const { averageRating, reviewCount } = useReviews(restaurant.id);
+  const rating = reviewCount > 0 ? averageRating : (restaurant.rating || 4.5);
   const deliveryTime = restaurant.deliveryTime || "20-30 min";
-
   return (
     <div className="min-h-screen bg-background max-w-lg mx-auto">
       {/* Header with restaurant image */}
@@ -81,6 +82,7 @@ export default function RestaurantDetail() {
             <span className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-yellow-500 text-yellow-500" />
               <span className="font-semibold text-foreground">{rating.toFixed(1)}</span>
+              {reviewCount > 0 && <span className="text-muted-foreground">({reviewCount})</span>}
             </span>
             <span className="flex items-center gap-1">
               <Clock className="w-4 h-4" />
@@ -139,6 +141,14 @@ export default function RestaurantDetail() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Reviews Section */}
+      <div className="px-4 pb-32">
+        <h2 className="text-lg font-bold text-foreground mb-4">
+          Ratings & Reviews
+        </h2>
+        <RestaurantReviews restaurantId={restaurant.id} />
       </div>
       
       <FloatingCartButton onClick={() => setCartOpen(true)} />
