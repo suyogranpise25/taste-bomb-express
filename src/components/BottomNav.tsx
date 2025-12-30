@@ -1,8 +1,8 @@
-import { Home, Search, Heart, ClipboardList, User } from 'lucide-react';
+import { Home, Package, Heart, ClipboardList, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFavorites } from '@/contexts/FavoritesContext';
 
-type TabType = 'home' | 'search' | 'favorites' | 'orders' | 'profile';
+type TabType = 'home' | 'unboxing' | 'favorites' | 'orders' | 'profile';
 
 interface BottomNavProps {
   activeTab: TabType;
@@ -14,7 +14,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
 
   const tabs = [
     { id: 'home' as TabType, label: 'Home', icon: Home, badge: 0 },
-    { id: 'search' as TabType, label: 'Search', icon: Search, badge: 0 },
+    { id: 'unboxing' as TabType, label: 'Unboxing', icon: Package, badge: 0 },
     { id: 'favorites' as TabType, label: 'Favorites', icon: Heart, badge: favorites.length },
     { id: 'orders' as TabType, label: 'Orders', icon: ClipboardList, badge: 0 },
     { id: 'profile' as TabType, label: 'Profile', icon: User, badge: 0 },
