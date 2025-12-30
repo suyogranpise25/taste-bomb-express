@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ChevronDown, Star, Clock, Heart, X } from 'lucide-react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, Star, Clock, Heart, X } from 'lucide-react';
 import { Restaurant, MenuItem, getRestaurantImage } from '@/data/restaurants';
 import { useCart } from '@/contexts/CartContext';
 import { useFavorites } from '@/contexts/FavoritesContext';
@@ -17,9 +17,17 @@ interface RestaurantCardProps {
 export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const [previewImage, setPreviewImage] = useState<{ url: string; name: string } | null>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState<number | null>(null);
   const { addItem, items } = useCart();
   const { isRestaurantFavorite, isItemFavorite, toggleRestaurantFavorite, toggleItemFavorite } = useFavorites();
+
+  // Get all items with images for gallery navigation
+  const itemsWithImages = restaurant.items.filter(item => item.image);
+  
+  // Touch/swipe handling
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+  const minSwipeDistance = 50;
 
   const getItemQuantity = (itemId: string) => {
     return items.find(i => i.item.id === itemId)?.quantity || 0;
@@ -33,10 +41,73 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
     });
   };
 
-  const handleImageClick = (e: React.MouseEvent, imageUrl: string, itemName: string) => {
+  const handleImageClick = (e: React.MouseEvent, itemIndex: number) => {
     e.stopPropagation();
-    setPreviewImage({ url: imageUrl, name: itemName });
+    setCurrentImageIndex(itemIndex);
   };
+
+  const goToNext = useCallback(() => {
+    if (currentImageIndex !== null && itemsWithImages.length > 1) {
+      setCurrentImageIndex((prev) => 
+        prev !== null ? (prev + 1) % itemsWithImages.length : 0
+      );
+    }
+  }, [currentImageIndex, itemsWithImages.length]);
+
+  const goToPrevious = useCallback(() => {
+    if (currentImageIndex !== null && itemsWithImages.length > 1) {
+      setCurrentImageIndex((prev) => 
+        prev !== null ? (prev - 1 + itemsWithImages.length) % itemsWithImages.length : 0
+      );
+    }
+  }, [currentImageIndex, itemsWithImages.length]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (currentImageIndex === null) return;
+      
+      if (e.key === 'ArrowRight') {
+        goToNext();
+      } else if (e.key === 'ArrowLeft') {
+        goToPrevious();
+      } else if (e.key === 'Escape') {
+        setCurrentImageIndex(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [currentImageIndex, goToNext, goToPrevious]);
+
+  // Touch handlers for swipe gestures
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchEndX.current = null;
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      goToNext();
+    } else if (isRightSwipe) {
+      goToPrevious();
+    }
+
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
+  const currentItem = currentImageIndex !== null ? itemsWithImages[currentImageIndex] : null;
 
   const imageUrl = restaurant.image || getRestaurantImage(restaurant.id);
   const rating = restaurant.rating || (3.5 + Math.random() * 1.5);
@@ -128,9 +199,10 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         )}>
           <CardContent className="p-0">
             <div className="divide-y divide-border">
-              {restaurant.items.map((item) => {
+              {restaurant.items.map((item, index) => {
                 const quantity = getItemQuantity(item.id);
                 const isItemFav = isItemFavorite(restaurant.id, item.id);
+                const imageIndex = itemsWithImages.findIndex(i => i.id === item.id);
                 
                 return (
                   <div 
@@ -141,7 +213,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
                     {item.image && (
                       <div 
                         className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer shadow-md group"
-                        onClick={(e) => handleImageClick(e, item.image!, item.name)}
+                        onClick={(e) => handleImageClick(e, imageIndex)}
                       >
                         <img 
                           src={item.image} 
@@ -219,29 +291,78 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         </div>
       </Card>
 
-      {/* Full-screen Image Preview Modal */}
-      <Dialog open={!!previewImage} onOpenChange={() => setPreviewImage(null)}>
+      {/* Full-screen Image Preview Modal with Swipe */}
+      <Dialog open={currentImageIndex !== null} onOpenChange={() => setCurrentImageIndex(null)}>
         <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 border-none bg-transparent shadow-none">
-          <div className="relative w-full h-full flex items-center justify-center">
+          <div 
+            className="relative w-full h-full flex items-center justify-center"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             {/* Close button */}
             <button
-              onClick={() => setPreviewImage(null)}
+              onClick={() => setCurrentImageIndex(null)}
               className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-background transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
+
+            {/* Navigation Arrows */}
+            {itemsWithImages.length > 1 && (
+              <>
+                <button
+                  onClick={goToPrevious}
+                  className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-background transition-all hover:scale-110"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  onClick={goToNext}
+                  className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-background transition-all hover:scale-110"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
             
             {/* Image */}
-            {previewImage && (
-              <div className="animate-scale-in">
+            {currentItem && (
+              <div className="animate-scale-in" key={currentItem.id}>
                 <img
-                  src={previewImage.url.replace('w=300&h=200', 'w=800&h=600')}
-                  alt={previewImage.name}
-                  className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"
+                  src={currentItem.image?.replace('w=300&h=200', 'w=800&h=600')}
+                  alt={currentItem.name}
+                  className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl select-none"
+                  draggable={false}
                 />
-                <p className="text-center mt-4 text-lg font-semibold text-foreground bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full mx-auto w-fit">
-                  {previewImage.name}
-                </p>
+                <div className="text-center mt-4">
+                  <p className="text-lg font-semibold text-foreground bg-background/90 backdrop-blur-sm px-4 py-2 rounded-full inline-block">
+                    {currentItem.name}
+                  </p>
+                  {/* Image counter */}
+                  {itemsWithImages.length > 1 && (
+                    <p className="text-sm text-muted-foreground mt-2 bg-background/70 backdrop-blur-sm px-3 py-1 rounded-full inline-block">
+                      {(currentImageIndex ?? 0) + 1} / {itemsWithImages.length}
+                    </p>
+                  )}
+                </div>
+                {/* Dot indicators */}
+                {itemsWithImages.length > 1 && (
+                  <div className="flex justify-center gap-2 mt-4">
+                    {itemsWithImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrentImageIndex(idx)}
+                        className={cn(
+                          "w-2 h-2 rounded-full transition-all",
+                          idx === currentImageIndex 
+                            ? "bg-primary w-6" 
+                            : "bg-muted-foreground/50 hover:bg-muted-foreground"
+                        )}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
