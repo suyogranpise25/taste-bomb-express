@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Star, Clock, Heart, MapPin } from 'lucide-react';
 import { restaurants } from '@/data/restaurants';
@@ -5,12 +6,14 @@ import { useFavorites } from '@/contexts/FavoritesContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { FloatingCartButton } from '@/components/FloatingCartButton';
+import { CartSheet } from '@/components/CartSheet';
 
 export default function RestaurantDetail() {
   const { restaurantId } = useParams<{ restaurantId: string }>();
   const navigate = useNavigate();
   const { isRestaurantFavorite, toggleRestaurantFavorite } = useFavorites();
-
+  const [cartOpen, setCartOpen] = useState(false);
   const restaurant = restaurants.find(r => r.id === restaurantId);
 
   if (!restaurant) {
@@ -137,6 +140,9 @@ export default function RestaurantDetail() {
           ))}
         </div>
       </div>
+      
+      <FloatingCartButton onClick={() => setCartOpen(true)} />
+      <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
     </div>
   );
 }
