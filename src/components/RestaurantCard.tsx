@@ -129,6 +129,19 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
                   key={item.id} 
                   className="p-4 flex items-start justify-between gap-3 hover:bg-muted/30 transition-colors"
                 >
+                  {/* Food Image */}
+                  {item.image && (
+                    <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+                      <img 
+                        src={item.image} 
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       {item.isVeg ? (
