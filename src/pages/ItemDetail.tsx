@@ -42,6 +42,10 @@ export default function ItemDetail() {
     }
     toast.success(`${quantity}x ${item.name} added to cart!`, {
       duration: 2000,
+      action: {
+        label: 'View Cart',
+        onClick: () => setCartOpen(true),
+      },
     });
   };
 
