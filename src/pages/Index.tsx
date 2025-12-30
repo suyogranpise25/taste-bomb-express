@@ -23,7 +23,7 @@ const Index = () => {
     
     switch (activeTab) {
       case 'home':
-        return <HomeScreen />;
+        return <HomeScreen onSearchClick={handleSearchClick} />;
       case 'unboxing':
         return <UnboxingScreen />;
       case 'favorites':
@@ -48,10 +48,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background max-w-lg mx-auto relative">
-      <Header 
-        onCartClick={() => setCartOpen(true)} 
-        onSearchClick={handleSearchClick}
-      />
+      <Header onCartClick={() => setCartOpen(true)} />
       <main className="min-h-[calc(100vh-120px)]">
         {renderScreen()}
       </main>

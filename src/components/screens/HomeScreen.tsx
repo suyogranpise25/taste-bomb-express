@@ -1,12 +1,18 @@
 import { useState } from 'react';
+import { Search } from 'lucide-react';
 import { restaurants, categoryIcons } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Input } from '@/components/ui/input';
 import heroImage from '@/assets/hero-food.jpg';
 
 const categories = ['All', ...new Set(restaurants.map(r => r.category))];
 
-export function HomeScreen() {
+interface HomeScreenProps {
+  onSearchClick?: () => void;
+}
+
+export function HomeScreen({ onSearchClick }: HomeScreenProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const filteredRestaurants = selectedCategory === 'All'
@@ -30,6 +36,18 @@ export function HomeScreen() {
           <p className="text-sm text-muted-foreground mt-1">
             Choose from {restaurants.length}+ restaurants near you
           </p>
+        </div>
+      </div>
+
+      {/* Search Bar */}
+      <div className="px-4 py-3" onClick={onSearchClick}>
+        <div className="relative cursor-pointer">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input 
+            placeholder="Search restaurants & dishes..."
+            className="pl-10 h-11 bg-muted/50 border-border cursor-pointer rounded-xl"
+            readOnly
+          />
         </div>
       </div>
 
