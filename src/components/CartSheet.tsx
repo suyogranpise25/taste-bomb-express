@@ -50,11 +50,11 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-md flex flex-col">
-        <SheetHeader>
+      <SheetContent className="w-full sm:max-w-md flex flex-col h-full">
+        <SheetHeader className="flex-shrink-0">
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5" />
-            Your Cart
+            Your Cart {items.length > 0 && `(${items.length})`}
           </SheetTitle>
         </SheetHeader>
         
@@ -67,63 +67,66 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
             </p>
           </div>
         ) : (
-          <>
-            <div className="flex-1 overflow-y-auto py-4 space-y-4">
+          <div className="flex flex-col flex-1 min-h-0">
+            {/* Scrollable items area */}
+            <div className="flex-1 overflow-y-auto py-4 space-y-3 min-h-0">
               {items.map((cartItem) => (
-                <div key={cartItem.item.id} className="flex items-start gap-3 p-3 bg-muted/30 rounded-lg">
+                <div key={cartItem.item.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
                   {cartItem.item.image && (
                     <img 
                       src={cartItem.item.image} 
                       alt={cartItem.item.name}
-                      className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
+                      className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
                     />
                   )}
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm text-foreground truncate">
+                    <h4 className="font-medium text-sm text-foreground line-clamp-1">
                       {cartItem.item.name}
                     </h4>
-                    <p className="text-xs text-muted-foreground truncate">
+                    <p className="text-xs text-muted-foreground">
                       {cartItem.restaurant.name}
                     </p>
-                    <p className="text-sm font-bold text-primary mt-1">
-                      ₹{cartItem.item.price * cartItem.quantity}
-                    </p>
-                  </div>
-                  
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => updateQuantity(cartItem.item.id, cartItem.quantity - 1)}
-                    >
-                      <Minus className="w-3 h-3" />
-                    </Button>
-                    <span className="w-6 text-center font-medium text-sm">
-                      {cartItem.quantity}
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="h-8 w-8"
-                      onClick={() => updateQuantity(cartItem.item.id, cartItem.quantity + 1)}
-                    >
-                      <Plus className="w-3 h-3" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-destructive hover:text-destructive"
-                      onClick={() => removeItem(cartItem.item.id)}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    <div className="flex items-center justify-between mt-2">
+                      <p className="text-sm font-bold text-primary">
+                        ₹{cartItem.item.price * cartItem.quantity}
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={() => updateQuantity(cartItem.item.id, cartItem.quantity - 1)}
+                        >
+                          <Minus className="w-3 h-3" />
+                        </Button>
+                        <span className="w-6 text-center font-medium text-sm">
+                          {cartItem.quantity}
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-7 w-7"
+                          onClick={() => updateQuantity(cartItem.item.id, cartItem.quantity + 1)}
+                        >
+                          <Plus className="w-3 h-3" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-destructive hover:text-destructive ml-1"
+                          onClick={() => removeItem(cartItem.item.id)}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
             
-            <div className="border-t border-border pt-4 space-y-4">
+            {/* Fixed bottom section */}
+            <div className="flex-shrink-0 border-t border-border pt-4 space-y-4">
               {/* Payment Method Selection */}
               <PaymentMethodSelector 
                 selected={paymentMethod} 
@@ -155,7 +158,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
                 {paymentMethod === 'cod' ? 'Place Order' : `Pay with ${getPaymentMethodName(paymentMethod)}`} • ₹{totalAmount}
               </Button>
             </div>
-          </>
+          </div>
         )}
       </SheetContent>
     </Sheet>
