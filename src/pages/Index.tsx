@@ -5,11 +5,11 @@ import { BottomNav } from '@/components/BottomNav';
 import { CartSheet } from '@/components/CartSheet';
 import { HomeScreen } from '@/components/screens/HomeScreen';
 import { SearchScreen } from '@/components/screens/SearchScreen';
-import { UnboxingScreen } from '@/components/screens/UnboxingScreen';
+import { FavoritesScreen } from '@/components/screens/FavoritesScreen';
 import { OrdersScreen } from '@/components/screens/OrdersScreen';
 import { ProfileScreen } from '@/components/screens/ProfileScreen';
 
-type TabType = 'home' | 'search' | 'unboxing' | 'orders' | 'profile';
+type TabType = 'home' | 'search' | 'favorites' | 'orders' | 'profile';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<TabType>('home');
@@ -21,8 +21,8 @@ function AppContent() {
         return <HomeScreen />;
       case 'search':
         return <SearchScreen />;
-      case 'unboxing':
-        return <UnboxingScreen />;
+      case 'favorites':
+        return <FavoritesScreen />;
       case 'orders':
         return <OrdersScreen />;
       case 'profile':
