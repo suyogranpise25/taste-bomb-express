@@ -4,22 +4,28 @@ import { BottomNav } from '@/components/BottomNav';
 import { CartSheet } from '@/components/CartSheet';
 import { HomeScreen } from '@/components/screens/HomeScreen';
 import { SearchScreen } from '@/components/screens/SearchScreen';
+import { UnboxingScreen } from '@/components/screens/UnboxingScreen';
 import { FavoritesScreen } from '@/components/screens/FavoritesScreen';
 import { OrdersScreen } from '@/components/screens/OrdersScreen';
 import { ProfileScreen } from '@/components/screens/ProfileScreen';
 
-type TabType = 'home' | 'search' | 'favorites' | 'orders' | 'profile';
+type TabType = 'home' | 'unboxing' | 'favorites' | 'orders' | 'profile';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState<TabType>('home');
   const [cartOpen, setCartOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
 
   const renderScreen = () => {
+    if (showSearch) {
+      return <SearchScreen />;
+    }
+    
     switch (activeTab) {
       case 'home':
         return <HomeScreen />;
-      case 'search':
-        return <SearchScreen />;
+      case 'unboxing':
+        return <UnboxingScreen />;
       case 'favorites':
         return <FavoritesScreen />;
       case 'orders':
@@ -31,13 +37,25 @@ const Index = () => {
     }
   };
 
+  const handleTabChange = (tab: TabType) => {
+    setShowSearch(false);
+    setActiveTab(tab);
+  };
+
+  const handleSearchClick = () => {
+    setShowSearch(true);
+  };
+
   return (
     <div className="min-h-screen bg-background max-w-lg mx-auto relative">
-      <Header onCartClick={() => setCartOpen(true)} />
+      <Header 
+        onCartClick={() => setCartOpen(true)} 
+        onSearchClick={handleSearchClick}
+      />
       <main className="min-h-[calc(100vh-120px)]">
         {renderScreen()}
       </main>
-      <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
       <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
     </div>
   );
