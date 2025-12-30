@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
+import { PaymentMethodSelector, PaymentMethod } from '@/components/PaymentMethodSelector';
 import { toast } from 'sonner';
 
 interface CartSheetProps {
@@ -17,12 +19,31 @@ interface CartSheetProps {
 
 export function CartSheet({ open, onOpenChange }: CartSheetProps) {
   const { items, updateQuantity, removeItem, totalAmount, clearCart } = useCart();
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('gpay');
+
+  const getPaymentMethodName = (method: PaymentMethod) => {
+    switch (method) {
+      case 'paytm': return 'Paytm';
+      case 'phonepe': return 'PhonePe';
+      case 'gpay': return 'Google Pay';
+      case 'cod': return 'Cash on Delivery';
+    }
+  };
 
   const handleCheckout = () => {
-    toast.success('Order placed successfully! 🎉', {
-      description: 'Your food will arrive in 5 minutes!',
-      duration: 3000,
-    });
+    const methodName = getPaymentMethodName(paymentMethod);
+    
+    if (paymentMethod === 'cod') {
+      toast.success('Order placed successfully! 🎉', {
+        description: 'Pay ₹' + totalAmount + ' on delivery. Your food will arrive in 25-30 min!',
+        duration: 4000,
+      });
+    } else {
+      toast.success(`Payment of ₹${totalAmount} initiated via ${methodName}! 🎉`, {
+        description: 'Complete payment in the app. Your food will arrive in 25-30 min!',
+        duration: 4000,
+      });
+    }
     clearCart();
     onOpenChange(false);
   };
@@ -50,6 +71,13 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
             <div className="flex-1 overflow-y-auto py-4 space-y-4">
               {items.map((cartItem) => (
                 <div key={cartItem.item.id} className="flex items-start gap-3 p-3 bg-muted/30 rounded-lg">
+                  {cartItem.item.image && (
+                    <img 
+                      src={cartItem.item.image} 
+                      alt={cartItem.item.name}
+                      className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
+                    />
+                  )}
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-sm text-foreground truncate">
                       {cartItem.item.name}
@@ -96,6 +124,14 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
             </div>
             
             <div className="border-t border-border pt-4 space-y-4">
+              {/* Payment Method Selection */}
+              <PaymentMethodSelector 
+                selected={paymentMethod} 
+                onSelect={setPaymentMethod} 
+              />
+              
+              <Separator />
+              
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Subtotal</span>
@@ -116,7 +152,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
                 className="w-full h-12 text-base font-semibold"
                 onClick={handleCheckout}
               >
-                Place Order • ₹{totalAmount}
+                {paymentMethod === 'cod' ? 'Place Order' : `Pay with ${getPaymentMethodName(paymentMethod)}`} • ₹{totalAmount}
               </Button>
             </div>
           </>
