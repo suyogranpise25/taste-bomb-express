@@ -53,8 +53,8 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
 
       {/* Category Filter */}
       <div className="sticky top-[56px] z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <ScrollArea className="w-full">
-          <div className="flex gap-2 p-3">
+        <div className="overflow-x-auto scrollbar-hide">
+          <div className="flex gap-2 p-3 w-max">
             {categories.map((category) => {
               const isSelected = selectedCategory === category;
               const icon = category === 'All' ? '🍽️' : (categoryIcons[category] || '🍴');
@@ -63,22 +63,22 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                 <button
                   key={category}
                   className={`
-                    flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium
-                    whitespace-nowrap transition-all duration-200 
+                    flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
+                    whitespace-nowrap transition-all duration-200 shrink-0
                     ${isSelected 
-                      ? 'bg-primary text-primary-foreground shadow-md scale-105' 
-                      : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:scale-102'
+                      ? 'bg-primary text-primary-foreground shadow-md' 
+                      : 'bg-muted text-foreground hover:bg-muted/80'
                     }
                   `}
                   onClick={() => setSelectedCategory(category)}
                 >
-                  <span className="text-base">{icon}</span>
+                  <span className="text-lg">{icon}</span>
                   <span>{category}</span>
                 </button>
               );
             })}
           </div>
-        </ScrollArea>
+        </div>
       </div>
 
       {/* Results Count */}
