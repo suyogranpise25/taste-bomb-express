@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { useState, useCallback } from 'react';
+import { Search, ArrowUpDown, Star, Clock, RefreshCw } from 'lucide-react';
 import { restaurants, categoryIcons } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import heroImage from '@/assets/hero-food.jpg';
 
 const categories = ['All', ...new Set(restaurants.map(r => r.category))];
@@ -13,19 +14,69 @@ const getCategoryCount = (category: string) => {
   return restaurants.filter(r => r.category === category).length;
 };
 
+type SortOption = 'default' | 'rating' | 'delivery';
+
 interface HomeScreenProps {
   onSearchClick?: () => void;
 }
 
 export function HomeScreen({ onSearchClick }: HomeScreenProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [sortBy, setSortBy] = useState<SortOption>('default');
+
+  const handleRefresh = useCallback(async () => {
+    // Simulate refresh delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }, []);
+
+  const { containerRef, isRefreshing, pullDistance, pullProgress } = usePullToRefresh({
+    onRefresh: handleRefresh,
+  });
 
   const filteredRestaurants = selectedCategory === 'All'
     ? restaurants
     : restaurants.filter(r => r.category === selectedCategory);
 
+  const sortedRestaurants = [...filteredRestaurants].sort((a, b) => {
+    switch (sortBy) {
+      case 'rating':
+        return (b.rating || 0) - (a.rating || 0);
+      case 'delivery':
+        return parseInt(a.deliveryTime || '0') - parseInt(b.deliveryTime || '0');
+      default:
+        return 0;
+    }
+  });
+
   return (
-    <div className="pb-20">
+    <div ref={containerRef} className="pb-20 relative">
+      {/* Pull to refresh indicator */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center items-center transition-all duration-200 z-50 overflow-hidden"
+        style={{ 
+          height: pullDistance,
+          top: 0,
+        }}
+      >
+        <div 
+          className={`flex items-center gap-2 text-muted-foreground ${isRefreshing ? 'animate-pulse' : ''}`}
+          style={{ 
+            opacity: pullProgress,
+            transform: `scale(${0.5 + pullProgress * 0.5})`,
+          }}
+        >
+          <RefreshCw 
+            className={`w-5 h-5 ${isRefreshing ? 'animate-spin' : ''}`}
+            style={{ 
+              transform: isRefreshing ? undefined : `rotate(${pullProgress * 360}deg)`,
+            }}
+          />
+          <span className="text-sm font-medium">
+            {isRefreshing ? 'Refreshing...' : pullProgress >= 1 ? 'Release to refresh' : 'Pull to refresh'}
+          </span>
+        </div>
+      </div>
+
       {/* Hero Banner */}
       <div className="relative h-44 overflow-hidden">
         <img 
@@ -97,14 +148,37 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="px-4 py-2 text-xs text-muted-foreground">
-        {filteredRestaurants.length} restaurant{filteredRestaurants.length !== 1 ? 's' : ''} found
+      {/* Results Count & Sort */}
+      <div className="px-4 py-2 flex items-center justify-between">
+        <span className="text-xs text-muted-foreground">
+          {sortedRestaurants.length} restaurant{sortedRestaurants.length !== 1 ? 's' : ''} found
+        </span>
+        <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
+          <SelectTrigger className="w-auto h-8 gap-1.5 text-xs border-none bg-muted/40 hover:bg-muted/60">
+            <ArrowUpDown className="w-3.5 h-3.5" />
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent align="end">
+            <SelectItem value="default">
+              <span className="flex items-center gap-2">Default</span>
+            </SelectItem>
+            <SelectItem value="rating">
+              <span className="flex items-center gap-2">
+                <Star className="w-3.5 h-3.5" /> Top Rated
+              </span>
+            </SelectItem>
+            <SelectItem value="delivery">
+              <span className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5" /> Fastest Delivery
+              </span>
+            </SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Restaurant List */}
       <div className="px-4 pb-4 space-y-4">
-        {filteredRestaurants.map((restaurant) => (
+        {sortedRestaurants.map((restaurant) => (
           <RestaurantCard key={restaurant.id} restaurant={restaurant} />
         ))}
       </div>
