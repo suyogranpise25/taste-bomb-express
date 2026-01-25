@@ -164,7 +164,7 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
 
       {/* Category Filter */}
       <div className="sticky top-[56px] z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="overflow-x-auto scrollbar-hide">
+        <div className="overflow-x-auto scrollbar-hide scroll-snap-x">
           <div className="flex gap-2 p-3 w-max">
             {categories.map((category) => {
               const isSelected = selectedCategory === category;
@@ -175,7 +175,7 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                   key={category}
                   className={`
                     relative flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
-                    whitespace-nowrap transition-all duration-200 shrink-0
+                    whitespace-nowrap transition-all duration-200 shrink-0 snap-start
                     ${isSelected 
                       ? 'bg-primary text-primary-foreground shadow-md' 
                       : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
