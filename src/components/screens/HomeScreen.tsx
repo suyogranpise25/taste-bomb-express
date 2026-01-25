@@ -1,9 +1,11 @@
-import { useState, useCallback, useMemo } from 'react';
-import { Search, ArrowUpDown, Star, Clock, RefreshCw, IndianRupee } from 'lucide-react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
+import { Search, ArrowUpDown, Star, Clock, RefreshCw, Leaf } from 'lucide-react';
 import { restaurants, categoryIcons, Restaurant } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
+import { RestaurantCardSkeleton } from '@/components/RestaurantCardSkeleton';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import heroImage from '@/assets/hero-food.jpg';
 
@@ -19,6 +21,11 @@ const getAvgPrice = (restaurant: Restaurant) => {
   if (restaurant.items.length === 0) return 0;
   const total = restaurant.items.reduce((sum, item) => sum + item.price, 0);
   return total / restaurant.items.length;
+};
+
+// Check if restaurant has only veg items
+const isVegRestaurant = (restaurant: Restaurant) => {
+  return restaurant.items.every(item => item.isVeg);
 };
 
 // Price range options
@@ -40,10 +47,19 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState<SortOption>('default');
   const [priceRange, setPriceRange] = useState<PriceRange>('all');
+  const [vegOnly, setVegOnly] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Simulate initial loading
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 800);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleRefresh = useCallback(async () => {
-    // Simulate refresh delay
+    setIsLoading(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
+    setIsLoading(false);
   }, []);
 
   const { containerRef, isRefreshing, pullDistance, pullProgress } = usePullToRefresh({
@@ -66,8 +82,13 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
       }
     }
 
+    // Apply veg filter
+    if (vegOnly) {
+      filtered = filtered.filter(isVegRestaurant);
+    }
+
     return filtered;
-  }, [selectedCategory, priceRange]);
+  }, [selectedCategory, priceRange, vegOnly]);
 
   const sortedRestaurants = useMemo(() => {
     return [...filteredRestaurants].sort((a, b) => {
@@ -182,11 +203,21 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
         </div>
       </div>
 
-      {/* Results Count, Price Filter & Sort */}
+      {/* Results Count, Filters & Sort */}
       <div className="px-4 py-2 flex items-center justify-between gap-2">
         <span className="text-xs text-muted-foreground shrink-0">
           {sortedRestaurants.length} found
         </span>
+        
+        {/* Veg Toggle */}
+        <div className="flex items-center gap-1.5">
+          <Leaf className={`w-3.5 h-3.5 ${vegOnly ? 'text-green-600' : 'text-muted-foreground'}`} />
+          <Switch
+            checked={vegOnly}
+            onCheckedChange={setVegOnly}
+            className="data-[state=checked]:bg-green-600 h-5 w-9"
+          />
+        </div>
         
         {/* Price Range Filter */}
         <div className="flex gap-1">
@@ -232,9 +263,21 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
 
       {/* Restaurant List */}
       <div className="px-4 pb-4 space-y-4">
-        {sortedRestaurants.map((restaurant) => (
-          <RestaurantCard key={restaurant.id} restaurant={restaurant} />
-        ))}
+        {isLoading || isRefreshing ? (
+          // Skeleton loading state
+          Array.from({ length: 4 }).map((_, i) => (
+            <RestaurantCardSkeleton key={i} />
+          ))
+        ) : sortedRestaurants.length > 0 ? (
+          sortedRestaurants.map((restaurant) => (
+            <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+          ))
+        ) : (
+          <div className="text-center py-12 text-muted-foreground">
+            <p className="text-lg font-medium">No restaurants found</p>
+            <p className="text-sm mt-1">Try adjusting your filters</p>
+          </div>
+        )}
       </div>
     </div>
   );
