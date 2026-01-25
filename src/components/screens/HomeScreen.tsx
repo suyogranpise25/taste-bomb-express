@@ -67,7 +67,7 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                     whitespace-nowrap transition-all duration-200 shrink-0
                     ${isSelected 
                       ? 'bg-primary text-primary-foreground shadow-md' 
-                      : 'bg-muted text-foreground hover:bg-muted/80'
+                      : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
                     }
                   `}
                   onClick={() => setSelectedCategory(category)}
