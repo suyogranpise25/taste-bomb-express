@@ -8,6 +8,11 @@ import heroImage from '@/assets/hero-food.jpg';
 
 const categories = ['All', ...new Set(restaurants.map(r => r.category))];
 
+const getCategoryCount = (category: string) => {
+  if (category === 'All') return restaurants.length;
+  return restaurants.filter(r => r.category === category).length;
+};
+
 interface HomeScreenProps {
   onSearchClick?: () => void;
 }
@@ -63,7 +68,7 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                 <button
                   key={category}
                   className={`
-                    flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
+                    relative flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium
                     whitespace-nowrap transition-all duration-200 shrink-0
                     ${isSelected 
                       ? 'bg-primary text-primary-foreground shadow-md' 
@@ -74,6 +79,17 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                 >
                   <span className="text-lg">{icon}</span>
                   <span>{category}</span>
+                  <span className={`text-xs px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-primary-foreground/20' : 'bg-muted'}`}>
+                    {getCategoryCount(category)}
+                  </span>
+                  {/* Underline animation */}
+                  <span 
+                    className={`
+                      absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-primary-foreground rounded-full
+                      transition-all duration-300 ease-out
+                      ${isSelected ? 'w-1/2 opacity-100' : 'w-0 opacity-0'}
+                    `}
+                  />
                 </button>
               );
             })}
