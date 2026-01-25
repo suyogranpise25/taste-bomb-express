@@ -220,13 +220,13 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
         </div>
         
         {/* Price Range Filter */}
-        <div className="flex gap-1">
+        <div className="flex gap-1.5">
           {priceRanges.map((range) => (
             <button
               key={range.value}
               onClick={() => setPriceRange(range.value as PriceRange)}
               className={`
-                px-2.5 py-1 text-xs font-medium rounded-md transition-all
+                px-3 py-1.5 text-xs font-medium rounded-full transition-all
                 ${priceRange === range.value
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
