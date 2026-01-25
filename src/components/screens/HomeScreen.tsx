@@ -204,61 +204,63 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
       </div>
 
       {/* Results Count, Filters & Sort */}
-      <div className="px-4 py-2 flex items-center justify-between gap-2">
-        <span className="text-xs text-muted-foreground shrink-0">
-          {sortedRestaurants.length} found
-        </span>
-        
-        {/* Veg Toggle */}
-        <div className="flex items-center gap-1.5">
-          <Leaf className={`w-3.5 h-3.5 ${vegOnly ? 'text-green-600' : 'text-muted-foreground'}`} />
-          <Switch
-            checked={vegOnly}
-            onCheckedChange={setVegOnly}
-            className="data-[state=checked]:bg-green-600 h-5 w-9"
-          />
-        </div>
-        
-        {/* Price Range Filter */}
-        <div className="flex gap-1.5">
-          {priceRanges.map((range) => (
-            <button
-              key={range.value}
-              onClick={() => setPriceRange(range.value as PriceRange)}
-              className={`
-                px-3 py-1.5 text-xs font-medium rounded-full transition-all
-                ${priceRange === range.value
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
-                }
-              `}
-            >
-              {range.label}
-            </button>
-          ))}
-        </div>
+      <div className="overflow-x-auto scrollbar-hide">
+        <div className="flex items-center gap-3 px-4 py-2 w-max min-w-full">
+          <span className="text-xs text-muted-foreground shrink-0">
+            {sortedRestaurants.length} found
+          </span>
+          
+          {/* Veg Toggle */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Leaf className={`w-3.5 h-3.5 ${vegOnly ? 'text-green-600' : 'text-muted-foreground'}`} />
+            <Switch
+              checked={vegOnly}
+              onCheckedChange={setVegOnly}
+              className="data-[state=checked]:bg-green-600 h-5 w-9"
+            />
+          </div>
+          
+          {/* Price Range Filter */}
+          <div className="flex gap-1.5 shrink-0">
+            {priceRanges.map((range) => (
+              <button
+                key={range.value}
+                onClick={() => setPriceRange(range.value as PriceRange)}
+                className={`
+                  px-3 py-1.5 text-xs font-medium rounded-full transition-all shrink-0
+                  ${priceRange === range.value
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
+                  }
+                `}
+              >
+                {range.label}
+              </button>
+            ))}
+          </div>
 
-        <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
-          <SelectTrigger className="w-auto h-8 gap-1.5 text-xs border-none bg-muted/40 hover:bg-muted/60">
-            <ArrowUpDown className="w-3.5 h-3.5" />
-            <SelectValue placeholder="Sort" />
-          </SelectTrigger>
-          <SelectContent align="end" className="bg-popover">
-            <SelectItem value="default">
-              <span className="flex items-center gap-2">Default</span>
-            </SelectItem>
-            <SelectItem value="rating">
-              <span className="flex items-center gap-2">
-                <Star className="w-3.5 h-3.5" /> Top Rated
-              </span>
-            </SelectItem>
-            <SelectItem value="delivery">
-              <span className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5" /> Fastest
-              </span>
-            </SelectItem>
-          </SelectContent>
-        </Select>
+          <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
+            <SelectTrigger className="w-auto h-8 gap-1.5 text-xs border-none bg-muted/40 hover:bg-muted/60 shrink-0 rounded-full">
+              <ArrowUpDown className="w-3.5 h-3.5" />
+              <SelectValue placeholder="Sort" />
+            </SelectTrigger>
+            <SelectContent align="end" className="bg-popover">
+              <SelectItem value="default">
+                <span className="flex items-center gap-2">Default</span>
+              </SelectItem>
+              <SelectItem value="rating">
+                <span className="flex items-center gap-2">
+                  <Star className="w-3.5 h-3.5" /> Top Rated
+                </span>
+              </SelectItem>
+              <SelectItem value="delivery">
+                <span className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5" /> Fastest
+                </span>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {/* Restaurant List */}
