@@ -1,6 +1,6 @@
-import { useState, useCallback } from 'react';
-import { Search, ArrowUpDown, Star, Clock, RefreshCw } from 'lucide-react';
-import { restaurants, categoryIcons } from '@/data/restaurants';
+import { useState, useCallback, useMemo } from 'react';
+import { Search, ArrowUpDown, Star, Clock, RefreshCw, IndianRupee } from 'lucide-react';
+import { restaurants, categoryIcons, Restaurant } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -14,7 +14,23 @@ const getCategoryCount = (category: string) => {
   return restaurants.filter(r => r.category === category).length;
 };
 
+// Calculate average price for a restaurant
+const getAvgPrice = (restaurant: Restaurant) => {
+  if (restaurant.items.length === 0) return 0;
+  const total = restaurant.items.reduce((sum, item) => sum + item.price, 0);
+  return total / restaurant.items.length;
+};
+
+// Price range options
+const priceRanges = [
+  { label: 'All', value: 'all', min: 0, max: Infinity },
+  { label: '₹', value: 'budget', min: 0, max: 80 },
+  { label: '₹₹', value: 'mid', min: 80, max: 150 },
+  { label: '₹₹₹', value: 'premium', min: 150, max: Infinity },
+];
+
 type SortOption = 'default' | 'rating' | 'delivery';
+type PriceRange = 'all' | 'budget' | 'mid' | 'premium';
 
 interface HomeScreenProps {
   onSearchClick?: () => void;
@@ -23,6 +39,7 @@ interface HomeScreenProps {
 export function HomeScreen({ onSearchClick }: HomeScreenProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState<SortOption>('default');
+  const [priceRange, setPriceRange] = useState<PriceRange>('all');
 
   const handleRefresh = useCallback(async () => {
     // Simulate refresh delay
@@ -33,20 +50,37 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
     onRefresh: handleRefresh,
   });
 
-  const filteredRestaurants = selectedCategory === 'All'
-    ? restaurants
-    : restaurants.filter(r => r.category === selectedCategory);
+  const filteredRestaurants = useMemo(() => {
+    let filtered = selectedCategory === 'All'
+      ? restaurants
+      : restaurants.filter(r => r.category === selectedCategory);
 
-  const sortedRestaurants = [...filteredRestaurants].sort((a, b) => {
-    switch (sortBy) {
-      case 'rating':
-        return (b.rating || 0) - (a.rating || 0);
-      case 'delivery':
-        return parseInt(a.deliveryTime || '0') - parseInt(b.deliveryTime || '0');
-      default:
-        return 0;
+    // Apply price filter
+    if (priceRange !== 'all') {
+      const range = priceRanges.find(r => r.value === priceRange);
+      if (range) {
+        filtered = filtered.filter(r => {
+          const avgPrice = getAvgPrice(r);
+          return avgPrice >= range.min && avgPrice < range.max;
+        });
+      }
     }
-  });
+
+    return filtered;
+  }, [selectedCategory, priceRange]);
+
+  const sortedRestaurants = useMemo(() => {
+    return [...filteredRestaurants].sort((a, b) => {
+      switch (sortBy) {
+        case 'rating':
+          return (b.rating || 0) - (a.rating || 0);
+        case 'delivery':
+          return parseInt(a.deliveryTime || '0') - parseInt(b.deliveryTime || '0');
+        default:
+          return 0;
+      }
+    });
+  }, [filteredRestaurants, sortBy]);
 
   return (
     <div ref={containerRef} className="pb-20 relative">
@@ -148,17 +182,37 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
         </div>
       </div>
 
-      {/* Results Count & Sort */}
-      <div className="px-4 py-2 flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">
-          {sortedRestaurants.length} restaurant{sortedRestaurants.length !== 1 ? 's' : ''} found
+      {/* Results Count, Price Filter & Sort */}
+      <div className="px-4 py-2 flex items-center justify-between gap-2">
+        <span className="text-xs text-muted-foreground shrink-0">
+          {sortedRestaurants.length} found
         </span>
+        
+        {/* Price Range Filter */}
+        <div className="flex gap-1">
+          {priceRanges.map((range) => (
+            <button
+              key={range.value}
+              onClick={() => setPriceRange(range.value as PriceRange)}
+              className={`
+                px-2.5 py-1 text-xs font-medium rounded-md transition-all
+                ${priceRange === range.value
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted/40 text-muted-foreground hover:bg-muted/60'
+                }
+              `}
+            >
+              {range.label}
+            </button>
+          ))}
+        </div>
+
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger className="w-auto h-8 gap-1.5 text-xs border-none bg-muted/40 hover:bg-muted/60">
             <ArrowUpDown className="w-3.5 h-3.5" />
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder="Sort" />
           </SelectTrigger>
-          <SelectContent align="end">
+          <SelectContent align="end" className="bg-popover">
             <SelectItem value="default">
               <span className="flex items-center gap-2">Default</span>
             </SelectItem>
@@ -169,7 +223,7 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
             </SelectItem>
             <SelectItem value="delivery">
               <span className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5" /> Fastest Delivery
+                <Clock className="w-3.5 h-3.5" /> Fastest
               </span>
             </SelectItem>
           </SelectContent>
