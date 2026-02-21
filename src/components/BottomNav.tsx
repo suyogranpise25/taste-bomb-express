@@ -21,8 +21,8 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border safe-area-bottom">
-      <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-xl border-t border-border/50 safe-area-bottom">
+      <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -31,35 +31,35 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
               className={cn(
-                "flex flex-col items-center justify-center flex-1 h-full transition-all duration-200 relative",
+                "flex flex-col items-center justify-center flex-1 h-full transition-all duration-300 relative rounded-2xl mx-0.5",
                 isActive 
                   ? "text-primary" 
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <div className="relative">
+              {isActive && (
+                <span className="absolute inset-1 bg-primary/10 rounded-2xl" />
+              )}
+              <div className="relative z-10">
                 <Icon 
                   className={cn(
-                    "w-5 h-5 transition-transform duration-200",
+                    "w-5 h-5 transition-all duration-300",
                     isActive && "scale-110",
                     tab.id === 'favorites' && isActive && "fill-current"
                   )} 
                 />
                 {tab.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 text-[10px] font-bold bg-primary text-primary-foreground rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 text-[10px] font-bold bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-sm">
                     {tab.badge > 99 ? '99+' : tab.badge}
                   </span>
                 )}
               </div>
               <span className={cn(
-                "text-[10px] mt-1 font-medium",
-                isActive && "font-semibold"
+                "text-[10px] mt-1 font-medium relative z-10 transition-all duration-300",
+                isActive && "font-bold"
               )}>
                 {tab.label}
               </span>
-              {isActive && (
-                <span className="absolute bottom-0 w-12 h-0.5 bg-primary rounded-full" />
-              )}
             </button>
           );
         })}

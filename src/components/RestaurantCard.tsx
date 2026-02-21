@@ -23,25 +23,25 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
 
   return (
     <Card 
-      className="overflow-hidden transition-all duration-300 hover:shadow-lg cursor-pointer active:scale-[0.98]"
+      className="overflow-hidden transition-all duration-300 hover:shadow-lg cursor-pointer active:scale-[0.98] border-border/50 bg-card/80 backdrop-blur-sm"
       onClick={() => navigate(`/restaurant/${restaurant.id}`)}
     >
       <CardHeader className="p-0">
         {/* Restaurant Image */}
-        <div className="relative h-32 overflow-hidden">
+        <div className="relative h-36 overflow-hidden">
           {!imageError ? (
             <img
               src={imageUrl}
               alt={restaurant.name}
-              className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+              className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+            <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent flex items-center justify-center">
               <span className="text-5xl">{restaurant.emoji}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
           
           {/* Favorite Button */}
           <button
@@ -50,24 +50,24 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
               toggleRestaurantFavorite(restaurant.id);
             }}
             className={cn(
-              "absolute top-2 left-2 w-8 h-8 rounded-full flex items-center justify-center transition-all",
+              "absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm",
               isFavorite 
-                ? "bg-primary text-primary-foreground" 
-                : "bg-background/80 backdrop-blur-sm text-muted-foreground hover:text-primary"
+                ? "bg-primary text-primary-foreground scale-110" 
+                : "bg-card/80 backdrop-blur-md text-muted-foreground hover:text-primary hover:scale-110"
             )}
           >
-            <Heart className={cn("w-4 h-4", isFavorite && "fill-current")} />
+            <Heart className={cn("w-4 h-4 transition-all", isFavorite && "fill-current")} />
           </button>
           
           {/* Rating Badge */}
-          <div className="absolute top-2 right-2 bg-background/90 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1">
+          <div className="absolute top-2.5 right-2.5 bg-card/90 backdrop-blur-md rounded-full px-2.5 py-1 flex items-center gap-1 shadow-sm">
             <Star className="w-3.5 h-3.5 fill-yellow-500 text-yellow-500" />
-            <span className="text-xs font-semibold">{rating.toFixed(1)}</span>
+            <span className="text-xs font-bold">{rating.toFixed(1)}</span>
           </div>
           
           {/* Category Badge */}
-          <div className="absolute bottom-2 left-2">
-            <Badge variant="secondary" className="bg-background/90 backdrop-blur-sm text-xs">
+          <div className="absolute bottom-2.5 left-2.5">
+            <Badge variant="secondary" className="bg-card/90 backdrop-blur-md text-xs font-medium shadow-sm border-0">
               {restaurant.emoji} {restaurant.category}
             </Badge>
           </div>
@@ -77,19 +77,19 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         <div className="p-4 pt-3">
           <div className="flex items-center justify-between">
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-foreground text-lg truncate">{restaurant.name}</h3>
+              <h3 className="font-bold text-foreground text-base truncate">{restaurant.name}</h3>
               <div className="flex items-center gap-3 mt-1.5 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
+                  <Clock className="w-3.5 h-3.5 text-primary/70" />
                   {deliveryTime}
                 </span>
-                <span className="text-muted-foreground/50">•</span>
+                <span className="text-border">•</span>
                 <span>{restaurant.items.length} items</span>
               </div>
             </div>
             <div className="flex items-center gap-2 ml-2">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center bg-muted">
-                <ChevronRight className="w-5 h-5" />
+              <div className="w-8 h-8 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+                <ChevronRight className="w-4 h-4" />
               </div>
             </div>
           </div>
