@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Search, ArrowUpDown, Star, Clock, RefreshCw, Leaf } from 'lucide-react';
 import { restaurants, categoryIcons, Restaurant } from '@/data/restaurants';
 import { RestaurantCard } from '@/components/RestaurantCard';
+import { OffersCarousel } from '@/components/OffersCarousel';
 import { RestaurantCardSkeleton } from '@/components/RestaurantCardSkeleton';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -138,6 +139,9 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
           </p>
         </div>
       </div>
+
+      {/* Offers Carousel */}
+      <OffersCarousel />
 
       {/* Search Bar */}
       <div className="px-4 py-3" onClick={onSearchClick}>
