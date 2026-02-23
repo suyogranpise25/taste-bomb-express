@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -39,6 +39,10 @@ const offers = [
 
 export function OffersCarousel() {
   const [current, setCurrent] = useState(0);
+  const touchStart = useRef(0);
+  const touchDelta = useRef(0);
+  const [dragging, setDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
 
   const next = useCallback(() => {
     setCurrent((c) => (c + 1) % offers.length);
@@ -48,6 +52,24 @@ export function OffersCarousel() {
     setCurrent((c) => (c - 1 + offers.length) % offers.length);
   }, []);
 
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStart.current = e.touches[0].clientX;
+    touchDelta.current = 0;
+    setDragging(true);
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    touchDelta.current = e.touches[0].clientX - touchStart.current;
+    setDragOffset(touchDelta.current);
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    setDragging(false);
+    setDragOffset(0);
+    if (touchDelta.current < -50) next();
+    else if (touchDelta.current > 50) prev();
+  }, [next, prev]);
+
   useEffect(() => {
     const interval = setInterval(next, 4000);
     return () => clearInterval(interval);
@@ -55,10 +77,15 @@ export function OffersCarousel() {
 
   return (
     <div className="px-4 py-2">
-      <div className="relative overflow-hidden rounded-2xl">
+      <div
+        className="relative overflow-hidden rounded-2xl touch-pan-y"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
         <div
-          className="flex transition-transform duration-500 ease-out"
-          style={{ transform: `translateX(-${current * 100}%)` }}
+          className={cn("flex ease-out", dragging ? "duration-0" : "transition-transform duration-500")}
+          style={{ transform: `translateX(calc(-${current * 100}% + ${dragOffset}px))` }}
         >
           {offers.map((offer) => (
             <div
