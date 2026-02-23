@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Header } from '@/components/Header';
 import { BottomNav } from '@/components/BottomNav';
 import { CartSheet } from '@/components/CartSheet';
@@ -15,13 +15,29 @@ const Index = () => {
   const [activeTab, setActiveTab] = useState<TabType>('home');
   const [cartOpen, setCartOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [displayedTab, setDisplayedTab] = useState<TabType>('home');
+  const [displaySearch, setDisplaySearch] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activeTab !== displayedTab || showSearch !== displaySearch) {
+      setIsTransitioning(true);
+      const timer = setTimeout(() => {
+        setDisplayedTab(activeTab);
+        setDisplaySearch(showSearch);
+        setIsTransitioning(false);
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [activeTab, showSearch, displayedTab, displaySearch]);
 
   const renderScreen = () => {
-    if (showSearch) {
+    if (displaySearch) {
       return <SearchScreen />;
     }
     
-    switch (activeTab) {
+    switch (displayedTab) {
       case 'home':
         return <HomeScreen onSearchClick={handleSearchClick} />;
       case 'unboxing':
@@ -50,7 +66,16 @@ const Index = () => {
     <div className="min-h-screen bg-background max-w-lg mx-auto relative">
       <Header onCartClick={() => setCartOpen(true)} />
       <main className="min-h-[calc(100vh-120px)]">
-        {renderScreen()}
+        <div
+          ref={contentRef}
+          className="transition-all duration-200 ease-out"
+          style={{
+            opacity: isTransitioning ? 0 : 1,
+            transform: isTransitioning ? 'translateY(8px)' : 'translateY(0)',
+          }}
+        >
+          {renderScreen()}
+        </div>
       </main>
       <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
       <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
