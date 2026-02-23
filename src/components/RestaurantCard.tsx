@@ -6,6 +6,7 @@ import { useFavorites } from '@/contexts/FavoritesContext';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 interface RestaurantCardProps {
   restaurant: Restaurant;
@@ -15,6 +16,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const navigate = useNavigate();
   const [imageError, setImageError] = useState(false);
   const { isRestaurantFavorite, toggleRestaurantFavorite } = useFavorites();
+  const { ref, isVisible } = useScrollAnimation();
 
   const imageUrl = restaurant.image || getRestaurantImage(restaurant.id);
   const rating = restaurant.rating || (3.5 + Math.random() * 1.5);
@@ -22,6 +24,13 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const isFavorite = isRestaurantFavorite(restaurant.id);
 
   return (
+    <div
+      ref={ref}
+      className={cn(
+        "transition-all duration-500 ease-out",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      )}
+    >
     <Card 
       className="overflow-hidden transition-all duration-300 hover:shadow-lg cursor-pointer active:scale-[0.98] border-border/50 bg-card/80 backdrop-blur-sm"
       onClick={() => navigate(`/restaurant/${restaurant.id}`)}
@@ -96,5 +105,6 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
         </div>
       </CardHeader>
     </Card>
+    </div>
   );
 }
