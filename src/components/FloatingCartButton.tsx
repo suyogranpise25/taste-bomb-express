@@ -17,7 +17,8 @@ export function FloatingCartButton({ onClick }: FloatingCartButtonProps) {
       <Button
         onClick={onClick}
         className={cn(
-          "w-full h-14 rounded-2xl shadow-lg",
+          "w-full h-14 rounded-2xl bg-gradient-to-r from-primary to-primary-glow shadow-lg shadow-primary/30",
+
           "flex items-center justify-between px-5"
         )}
       >

@@ -184,7 +184,8 @@ export default function ItemDetail() {
 
           {/* Add to cart button */}
           <Button
-            className="flex-1 h-12 text-base font-semibold gap-2"
+            className="flex-1 h-12 text-base font-semibold gap-2 bg-gradient-to-r from-primary to-primary-glow shadow-md shadow-primary/25"
+
             onClick={handleAddToCart}
           >
             <ShoppingCart className="w-5 h-5" />

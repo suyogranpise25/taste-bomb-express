@@ -32,7 +32,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
       )}
     >
     <Card 
-      className="overflow-hidden transition-all duration-300 hover:shadow-lg cursor-pointer active:scale-[0.98] border-border/50 bg-card/80 backdrop-blur-sm"
+      className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 cursor-pointer active:scale-[0.98] border-border/60 bg-card"
       onClick={() => navigate(`/restaurant/${restaurant.id}`)}
     >
       <CardHeader className="p-0">
@@ -97,7 +97,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
               </div>
             </div>
             <div className="flex items-center gap-2 ml-2">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center bg-primary/10 text-primary">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-sm shadow-primary/25">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </div>

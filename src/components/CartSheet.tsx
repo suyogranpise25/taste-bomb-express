@@ -152,7 +152,8 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
               </div>
               
               <Button 
-                className="w-full h-12 text-base font-semibold"
+                className="w-full h-12 text-base font-semibold bg-gradient-to-r from-primary to-primary-glow shadow-md shadow-primary/25"
+
                 onClick={handleCheckout}
               >
                 {paymentMethod === 'cod' ? 'Place Order' : `Pay with ${getPaymentMethodName(paymentMethod)}`} • ₹{totalAmount}

@@ -38,7 +38,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               )}
             >
               {isActive && (
-                <span className="absolute inset-1 bg-primary/10 rounded-2xl" />
+                <span className="absolute inset-1 bg-gradient-to-t from-primary/15 to-primary/5 rounded-2xl" />
               )}
               <div className="relative z-10">
                 <Icon 

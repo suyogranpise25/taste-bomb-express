@@ -9,7 +9,7 @@ const offers = [
     subtitle: 'On your first order',
     code: 'WELCOME50',
     emoji: '🎉',
-    gradient: 'from-primary to-primary/70',
+    gradient: 'from-primary to-primary-glow',
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const offers = [
     subtitle: 'Orders above ₹199',
     code: 'FREEDEL',
     emoji: '🚀',
-    gradient: 'from-accent-foreground to-primary',
+    gradient: 'from-primary-glow to-primary',
   },
   {
     id: 3,

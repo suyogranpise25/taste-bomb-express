@@ -132,8 +132,9 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/20" />
         <div className="absolute bottom-5 left-4 right-4">
-          <h2 className="text-2xl font-bold text-foreground drop-shadow-sm">
-            What's your craving? 🔥
+          <h2 className="text-[26px] font-extrabold text-foreground drop-shadow-sm tracking-tight">
+            What's your <span className="text-gradient">craving</span>? 🔥
+
           </h2>
           <p className="text-sm text-muted-foreground mt-1.5">
             Choose from {restaurants.length}+ restaurants near you
@@ -150,10 +151,11 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
       {/* Search Bar */}
       <div className="px-4 py-3" onClick={onSearchClick}>
         <div className="relative cursor-pointer">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
           <Input 
             placeholder="Search restaurants & dishes..."
-            className="pl-10 h-12 bg-muted/30 border-border/50 cursor-pointer rounded-2xl text-sm shadow-sm"
+            className="pl-10 h-12 bg-card border-border/60 cursor-pointer rounded-full text-sm shadow-md"
+
             readOnly
           />
         </div>
@@ -174,9 +176,10 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                     relative flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-medium
                     whitespace-nowrap transition-all duration-300 shrink-0 snap-start
                     ${isSelected 
-                      ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25' 
+                      ? 'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-md shadow-primary/30' 
                       : 'bg-card/80 text-muted-foreground hover:bg-card border border-border/50'
                     }
+
                   `}
                   onClick={() => setSelectedCategory(category)}
                 >
@@ -220,9 +223,10 @@ export function HomeScreen({ onSearchClick }: HomeScreenProps) {
                 className={`
                   px-3 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 shrink-0
                   ${priceRange === range.value
-                    ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/25'
+                    ? 'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-sm shadow-primary/25'
                     : 'bg-card/80 text-muted-foreground hover:bg-card border border-border/50'
                   }
+
                 `}
               >
                 {range.label}
