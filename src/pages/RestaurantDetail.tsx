@@ -107,7 +107,8 @@ export default function RestaurantDetail() {
             <div
               key={item.id}
               onClick={() => navigate(`/restaurant/${restaurant.id}/item/${item.id}`)}
-              className="bg-card rounded-xl overflow-hidden border border-border cursor-pointer transition-all hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+              className="bg-card rounded-xl overflow-hidden border border-border cursor-pointer transition-all hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.02] active:scale-[0.98]"
+
             >
               {item.image && (
                 <div className="h-28 overflow-hidden">
